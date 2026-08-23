@@ -8,22 +8,11 @@ project:
     - "Bryan Ehrlich"
   license: "Apache-2.0"
   description: >-
-    Lean 4 formalization of the idempotent and Peirce layer above Mathlib's IsCommJordan
-    typeclass, for Euclidean Jordan algebras in the sense of Faraut-Koranyi III.1. This entry
-    groups six theorems in one Comparator configuration: the Jordan trace form
-    tau(x,y) = tr(L_{x*y}), shown symmetric, associative and positive definite, constructed
-    from the multiplication rather than assumed; and the frame Peirce decomposition of the
-    algebra into the internal direct sum of blocks V_ij over unordered pairs of a Jordan
-    frame, together with the Faraut-Koranyi table entry dim V_ii = 1. The hypotheses are
-    deliberately not uniform: symmetry and associativity of the trace form need neither
-    finite-dimensionality nor formal reality, while positive definiteness and dim V_ii = 1
-    run through the spectral theorem and take both. Coordinatization is absent - the route to
-    J = H_n(K) needs Hurwitz's theorem and lives in a separate repository - and frame
-    conjugacy is sidestepped by carrying a Jordan frame as data, so nothing here is a claim
-    about the rank of J. The Koecher/Alfsen-Shultz and single-element spectral theorems from
-    this same development are registered separately and are not part of this entry. Fuller
-    scope notes are in the README and the module docstrings; the development is machine
-    checked but has not been peer reviewed and makes no priority claim.
+    The Jordan trace form tau(x,y) = tr(L_{x*y}) on a Euclidean Jordan algebra, constructed from
+    the multiplication rather than assumed. Symmetry and associativity need neither finite
+    dimensionality nor formal reality; positive definiteness needs both, and runs through the
+    spectral theorem. Sits directly on Mathlib's IsCommJordan. Coordinatization is absent.
+    Machine checked, not peer reviewed, no priority claim.
 
 classification:
   arxiv: [math.RA, math.OA, math.FA]
