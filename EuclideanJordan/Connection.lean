@@ -57,15 +57,12 @@ identification.
 
 ## Scope
 
-**No manifest row moves.**  This is substrate for the Jordan–von Neumann–Wigner campaign.
-
 ★ `rank J = n` is **not** available and nothing here is a step towards it; a `JordanFrame J n` is
 carried as data and its cardinality bounds the rank from below, nothing more.
 
 ★ Nothing here says a frame *is* connected.  Connectors are hypotheses everywhere they appear.
-The statement "a simple `J` has every block nonzero" is **not proved anywhere in this tree** —
-see `WallCertificates/jacobson-coordinatization.lean`, residue 2, which also records that the
-tree has no notion of a Jordan ideal to state simplicity with.
+The statement "a simple `J` has every block nonzero" is **not proved anywhere in this
+library**, which has no notion of a Jordan ideal to state simplicity with.
 -/
 
 noncomputable section

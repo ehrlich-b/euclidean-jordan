@@ -135,8 +135,8 @@ section Projections
 variable {J : Type*} [NonUnitalNonAssocCommRing J] [Module ℝ J] [IsScalarTower ℝ J J]
 
 /-- In a *commutative* algebra the scalar-tower rule already gives the `SMulCommClass`
-rule, so only `IsScalarTower` has to be assumed — which is what the paper's own carrier
-`HermitianMat` supplies (`Vendor/HermitianMat/Jordan.lean`). -/
+rule, so only `IsScalarTower` has to be assumed — which is what the concrete carrier
+`HermitianMat` supplies (`EuclideanJordan/Vendor/HermitianMat/Jordan.lean`). -/
 theorem mul_smul_comm' (r : ℝ) (a b : J) : a * (r • b) = r • (a * b) := by
   rw [mul_comm, smul_mul_assoc, mul_comm]
 

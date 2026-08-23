@@ -46,23 +46,20 @@ Two facts about the cone, both of which need an **associative positive definite 
 * the **face lemma**: `0 ≤ x ≤ c` with `c` idempotent forces `c ∘ x = x` (`face_lemma`).
 
 `EuclideanJordan/Order.lean` proves the first from the *ambient* inner product, under the hypothesis that the
-inner product is associative for the Jordan product.  That hypothesis is exactly what
-`MasterTheorem/Interface.lean`'s `ComparisonSetup` does not carry, which is why this file pairs
-against `EuclideanJordan/TraceForm.lean`'s `traceForm` instead: a form built from the algebra, so nothing has to
+inner product is associative for the Jordan product.  A consumer that carries an inner product
+and a Jordan product as unrelated data has no such hypothesis available, which is why this file
+pairs against `EuclideanJordan/TraceForm.lean`'s `traceForm` instead: a form built from the algebra, so nothing has to
 be assumed about an ambient one.  Both facts are proved here from scratch in that vocabulary; the
 `inner`-shaped originals in `EuclideanJordan/Order.lean` are untouched and are not used.
 
 ## Extreme points are not needed
 
-The natural-looking characterisation — `c` is idempotent iff it is an extreme point of `[0, e]`,
-mirroring `Hermitian/ExtremeEffects.lean`'s `mem_extremePoints_iff_isProjection` — is **avoided
-deliberately**.  ★ The reason is a price judgment and is recorded as one, not as a theorem: on the
-classical proof both of its directions run through the same face lemma that sharpness needs, and it
-additionally drags in Mathlib's `Set.extremePoints` and convexity API and forces `[0, e]` to be
-stated as a `Set`.  Nothing below establishes that, because the extreme-points route was never
-built.  What *is* checkable is that the concrete result is not reusable here: it is stated over
-`HermitianMat n 𝕜` (`ExtremeEffects.lean:265`), and nothing in that file is stated at EJA
-generality.
+The natural-looking characterisation — `c` is idempotent iff it is an extreme point of `[0, e]` —
+is **avoided deliberately**.  ★ The reason is a price judgment and is recorded as one, not as a
+theorem: on the classical proof both of its directions run through the same face lemma that
+sharpness needs, and it additionally drags in Mathlib's `Set.extremePoints` and convexity API and
+forces `[0, e]` to be stated as a `Set`.  Nothing below establishes that, because the
+extreme-points route was never built.
 
 ★ `EuclideanJordan/OrderUnitSpace.lean` carries an `IsSharp` of its own, and this file does
 **not** use it or bridge to it.  That one is stated over an `OrderUnitSpace` instance, and getting
@@ -78,16 +75,12 @@ hence the harder condition to satisfy and the safer one to transport.
 
 ## What this closes, and what it does not
 
-It discharges `WallCertificates/eja-gated.lean`'s `gate_E3_theta_jordan`, the last `sorry` in that
-file, so `ComparisonSetup.Θ_jordan` becomes derivable for any instance carrying `JBPremises`.
-
-★★ **It moves no manifest row, and this is not a hedge.**  Row 13's gate is (E1), not (E3).  Row 16
-never consumes `Θ_jordan` — `coalescence_J2q`'s whole proof term is `Θ_fix` composed with
-`simDiag_opCommute`.  Row 17 is WALL-CERTIFIED, its residue analytic and group-theoretic.  Row 14
-`prop:theta` has three clauses — the construction of `Θ_a` from the sequential product (vdW Prop
-5.3), the Jordan-automorphism upgrade, and the fixing/cocycle clauses (vdW Props 5.5, 5.7) — and
-this closes **one** of the three; the row's terminal state is EXTERNAL by pre-registration, which is
-a campaign decision this file does not touch.
+★★ **This is one clause of a larger statement, and which clause it is matters.**  The route that
+builds an order automorphism `Θ_a` out of a sequential product and then reads it as a Jordan
+automorphism needs three separate things: the construction of `Θ_a` (van de Wetering,
+arXiv:1803.11139, Prop 5.3), the upgrade of a unital linear order isomorphism to a Jordan
+automorphism, and the fixing and cocycle properties (vdW Props 5.5, 5.7).  **Only the upgrade is
+proved here.**  The other two are cited, not formalized, and nothing below establishes them.
 -/
 
 noncomputable section
@@ -459,7 +452,7 @@ theorem map_jordan_of_orderIso (he : ∀ y : J, e * y = y) (Φ : J ≃ₗ[ℝ] J
 
 end Abstract
 
-/-! ## The theorem in `MasterTheorem/Interface.lean`'s vocabulary
+/-! ## The theorem in bilinear-map vocabulary
 
 The crossing `EuclideanJordan/Bridge.lean` was built for: the *statement* mentions only the bundled bilinear
 map, so no ring instance has to exist before it elaborates; only the proof needs one. -/

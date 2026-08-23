@@ -11,28 +11,20 @@ import EuclideanJordan.Vendor.HermitianMat.Inner
 set_option linter.style.longLine false
 
 /-!
-# Non-vacuity of the Peirce layer, on the paper's own carrier
-
-**ARC-9 block 9.5, 2026-08-12.**
+# Non-vacuity of the Peirce layer, on the Hermitian-matrix carrier
 
 `EuclideanJordan/Peirce.lean` and `EuclideanJordan/PeirceMul.lean` are stated over an abstract real commutative
 Jordan algebra and are *conditional* throughout: every theorem assumes `c ∘ c = c`, and the
 sharper ones assume an element with `c ∘ y = ½ y`. Conditional theorems are worth exactly
-as much as their hypotheses are satisfiable, and **this project has already shipped an
-abstract tier whose hypothesis no carrier satisfied** — ARC-6's abstract rows, fixed only
-when `HermitianMat.isArchimedean` was proved (`LEDGER.md`). This file is the check that was
-missing then.
+as much as their hypotheses are satisfiable. This file is the check that they are.
 
-Four things are verified, and they are different claims. ★ The docstring said "two" until
-2026-08-13, when sections 4 and 5 were added — the same stale-scope-note pattern the arc's diff
-audit catalogued, caught here on the same day rather than by a later round.
+Four things are verified, and they are different claims.
 
 **1. The instance stack resolves on `H₂(ℂ)`.** The four typeclass hypotheses of the Peirce
 layer — `NonUnitalNonAssocCommRing`, `IsCommJordan`, `Module ℝ`, `IsScalarTower ℝ` — are all
-satisfied by `HermitianMat (Fin 2) ℂ` under the tree's own scoped Jordan instances
-(`Vendor/HermitianMat/Jordan.lean`, namespace `HermMul`). Nothing had to be built for this:
-the vendored file has carried `IsCommJordan (HermitianMat d 𝕜)` all along, and **the EJA
-layer is its first consumer** — `grep -rn HermMul` over the tree returns no other user.
+satisfied by `HermitianMat (Fin 2) ℂ` under the scoped Jordan instances of
+`EuclideanJordan/Vendor/HermitianMat/Jordan.lean` (namespace `HermMul`). Nothing had to be
+built for this: the vendored file carries `IsCommJordan (HermitianMat d 𝕜)` already.
 ★ This is also why the layer assumes `IsScalarTower ℝ J J` rather than `SMulCommClass`:
 they are interchangeable for a commutative product, and `IsScalarTower` is the one the
 carrier supplies.
@@ -48,20 +40,19 @@ rank-one projection `diag(1,0)`, `xWit` is the off-diagonal `[[0,1],[1,0]]`, and
 theorem is live rather than conditional on an uninhabited hypothesis.
 
 **4. The diagonal matrix units are a complete Jordan frame** (§5 below), witnessing
-`IsOrthIdemFamily` — which had **no** carrier in the tree until then, leaving every theorem of
+`IsOrthIdemFamily` — which had **no** carrier here until then, leaving every theorem of
 `EuclideanJordan/Frame.lean` and `EuclideanJordan/Block.lean` conditional on a structure nothing was known to satisfy.
 
 ★ **Scope.** This is non-vacuity, not coverage: it shows the Peirce hypotheses have a model
-with all three components nonzero. It does **not** connect the EJA layer to any manifest
-row, and no row moves on it. The rank-two carrier is used because it is the smallest place
-where a `1/2`-eigenvector exists, not because rank two matters here.
+with all three components nonzero, and nothing more. The rank-two carrier is used because it
+is the smallest place where a `1/2`-eigenvector exists, not because rank two matters here.
 -/
 
 open HermMul EuclideanJordan
 
 namespace EuclideanJordan.Witness
 
-/-- The paper's rank-two carrier. -/
+/-- The rank-two carrier. -/
 abbrev H2 := HermitianMat (Fin 2) ℂ
 
 /-! ### 1. The instance stack -/
@@ -136,24 +127,24 @@ trichotomy would still be true with an empty `1/2` case, and every `J_{1/2}` rul
 ★ This statement replaced a genuinely vacuous one, and the replacement is the finding.  The
 first version here read `(2:ℝ)⁻¹ = 0 ∨ (2:ℝ)⁻¹ = (2:ℝ)⁻¹ ∨ (2:ℝ)⁻¹ = 1`, discharged by
 `eigenvalue_trichotomy` at the witness — a disjunction whose middle disjunct is `rfl`, so it
-is provable with no witness, no carrier and no Jordan identity.  It is the VACUOUS defect
-kind from ARC-8's three-way taxonomy, reproduced inside the file written to rule out
-vacuity, within an hour of that file being written. -/
+is provable with no witness, no carrier and no Jordan identity.  A vacuous statement inside
+the very file written to rule out vacuity. -/
 theorem witness_half_attained : ∃ y : H2, y ≠ 0 ∧ cWit * y = (2 : ℝ)⁻¹ • y :=
   ⟨xWit, xWit_ne_zero, cWit_mul_xWit⟩
 
-/-! ### 4. Formal reality on the paper's carrier
+/-! ### 4. Formal reality on the Hermitian-matrix carrier
 
 ★★★ **This section closes the exposure `EuclideanJordan/FormallyReal.lean` declares in its own docstring**:
-that `IsFormallyReal` had no carrier in this tree, so every theorem depending on it was
-conditional on an uninhabited hypothesis — the ARC-6 failure mode again.
+that `IsFormallyReal` had no carrier here, so every theorem depending on it was conditional on
+an uninhabited hypothesis.
 
 `HermitianMat d 𝕜` is formally real, and the proof is the classical one: the Jordan square of
 a Hermitian matrix is its matrix square, whose trace is the squared Frobenius norm, so a
 vanishing sum of squares is a vanishing sum of non-negative reals.
 
 ★ Nothing new is built here — `inner_self_nonneg` and `InnerProductCore.definite` are vendored
-(`Vendor/HermitianMat/Inner.lean`) and the Jordan-square identity is `symmMul_self`. What was
+(`EuclideanJordan/Vendor/HermitianMat/Inner.lean`) and the Jordan-square identity is
+`symmMul_self`. What was
 missing was, once again, the *application*. -/
 
 section FormallyReal
@@ -189,13 +180,13 @@ instance instIsFormallyReal : EuclideanJordan.IsFormallyReal (HermitianMat d �
         (fun j _ => HermitianMat.inner_self_nonneg (f j))).mp h1 i hi
     exact HermitianMat.InnerProductCore.definite (f i) h2
 
-/-- The nilpotence theorem, live on the paper's carrier: a Hermitian matrix with a vanishing
+/-- The nilpotence theorem, live on the carrier: a Hermitian matrix with a vanishing
 Jordan power is zero. -/
 theorem hermitian_eq_zero_of_jpow_eq_zero {A : HermitianMat d 𝕜} {n : ℕ}
     (h : EuclideanJordan.jpow A n = 0) : A = 0 :=
   EuclideanJordan.eq_zero_of_jpow_eq_zero n h
 
-/-- Albert's theorem, live on the paper's carrier. -/
+/-- Albert's theorem, live on the carrier. -/
 theorem hermitian_jpow_mul_jpow (A : HermitianMat d 𝕜) (m n : ℕ) :
     EuclideanJordan.jpow A m * EuclideanJordan.jpow A n
       = EuclideanJordan.jpow A (m + n + 1) :=
@@ -203,13 +194,12 @@ theorem hermitian_jpow_mul_jpow (A : HermitianMat d 𝕜) (m n : ℕ) :
 
 end FormallyReal
 
-/-! ### 5. A Jordan frame on the paper's carrier
+/-! ### 5. A Jordan frame on the carrier
 
 ★★ **This closes the last vacuity exposure in the EJA layer.** `IsOrthIdemFamily`
-(`EuclideanJordan/Frame.lean`) had **no witness** in the tree, so every theorem of `EuclideanJordan/Frame.lean` and
+(`EuclideanJordan/Frame.lean`) had **no witness**, so every theorem of `EuclideanJordan/Frame.lean` and
 `EuclideanJordan/Block.lean` was conditional on a structure nothing was known to satisfy — the same
-exposure that section 4 closed for `IsFormallyReal`, and the same one ARC-6 shipped and had
-to repair. The diagonal matrix units supply it.
+exposure that section 4 closed for `IsFormallyReal`. The diagonal matrix units supply it.
 
 ★ Completeness (`∑ i, p i = 1`) is proved here even though **no theorem in the abstract layer
 assumes it** — deliberately, per `EuclideanJordan/Frame.lean`'s docstring, since completeness is what the

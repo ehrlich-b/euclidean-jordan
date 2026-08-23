@@ -76,23 +76,17 @@ Everything *before* the `Primitive` section runs on `F.orthIdem` and `F.complete
 
 ## Scope
 
-**No manifest row moves.**  This is substrate for the Jordan–von Neumann–Wigner campaign.
 
 ★ `rank J = n` is **not** available and nothing here is a step towards it — `dim V_{ii} = 1` is a
 statement about one block of a frame carried as data, not about the rank of `J`.
 
 ★ **There is a carrier and a named frame**, so the theorems below are not statements about an
 empty class: `EuclideanJordan/HermitianCarrier.lean` supplies `instEuclideanJordanAlgebraHermitianMat` and
-`diagJordanFrame : JordanFrame (HermitianMat n ℂ) (Fintype.card n)`.  ★ **"Nothing below has been
-instantiated on it" was true when written and stopped being true on 2026-08-23**: the follow-up it
-called live and cheap was taken, and `frameBlockRaw_mul_self_eq` is now consumed at
-`F = diagJordanFrame`, through `EuclideanJordan/Connection.lean`'s `exists_sq_smul` and
-`EuclideanJordan/CoordinatizeWitness.lean`'s `finrank_frameBlockRaw_diagJordanFrame`.
+`diagJordanFrame : JordanFrame (HermitianMat n ℂ) (Fintype.card n)`.  `frameBlockRaw_mul_self_eq` is
+consumed at `F = diagJordanFrame` through `EuclideanJordan/Connection.lean`'s `exists_sq_smul`.
 
-★ Do not quote this paragraph for the carrier's state; read `EuclideanJordan/HermitianCarrier.lean`.  Three
-successive drafts of these two sentences were false within hours of being written — first "the
-class has no carrier", then "no frame is exhibited", then "primitivity of the diagonal matrix
-units is not proved" — each one accurate when written and overtaken by a commit the same night.
+★ Do not quote this paragraph for the carrier's state; read
+`EuclideanJordan/HermitianCarrier.lean`.
 The durable part is the one below.
 
 ★ `rank J = n` is not proved for **any** frame, `diagJordanFrame` included: `EuclideanJordan/Rank.lean`

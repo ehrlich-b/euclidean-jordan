@@ -14,9 +14,7 @@ import Mathlib.RingTheory.PrincipalIdealDomain
 set_option linter.style.longLine false
 
 /-!
-# (E1): the single-element spectral theorem for a formally real Jordan algebra
-
-**ARC-9, 2026-08-22.**
+# The single-element spectral theorem for a formally real Jordan algebra
 
 Every element of a finite-dimensional formally real Jordan algebra is a real combination of
 pairwise-orthogonal idempotents drawn from the subalgebra it generates
@@ -71,18 +69,16 @@ because of step 3. Multiplicities never enter, and neither does `Mathlib`'s `rad
 
 * They are stated at the **typeclass** generality of the rest of the EJA layer
   (`NonUnitalNonAssocCommRing` + `IsCommJordan` + `Module ℝ` + `IsScalarTower` + finite
-  dimension + `IsFormallyReal`). `WallCertificates/eja-gated.lean`'s `gate_E1_spectral` is
-  stated over `ComparisonSetup`, whose product is a *bundled bilinear map*
-  `jordan : J →ₗ[ℝ] J →ₗ[ℝ] J`. **This file does not discharge that gate**, and no manifest
-  row moves on it. The remaining distance is the impedance mismatch recorded in
-  `EuclideanJordan/Frame.lean` — `EuclideanJordan/Bridge.lean`'s `ringOfBilinear` is the intended crossing and is
-  not exercised here.
+  dimension + `IsFormallyReal`). A consumer carrying its Jordan product as a *bundled bilinear
+  map* `J →ₗ[ℝ] J →ₗ[ℝ] J` reaches them only through `EuclideanJordan/Bridge.lean`'s
+  `ringOfBilinear`, for the reason recorded in `EuclideanJordan/Frame.lean`. The interface
+  section at the end of this file does exactly that crossing, for this theorem and no other.
 * `spectral_resolution` is unit-free and its idempotents therefore sum to the *support* of
   `x`, not to a unit. `spectral_resolution_complete` adds completeness by appending `e − s`
   with coefficient `0`; that member is not in `jspan x`, so the `jspan` clause is the price
   of completeness and is dropped there rather than weakened.
-* Nothing here is a functional calculus. (E1) as `EJA-DIVIDEND.md` states it also asks for
-  the calculus on the resolution; that is not built.
+* Nothing here is a functional calculus: the resolution is produced, but no continuous or
+  polynomial calculus is built on it.
 -/
 
 namespace EuclideanJordan
@@ -467,7 +463,7 @@ theorem exists_orthIdem_finset (x : J) :
     rw [map_sub, map_sum, jeval_one, sub_eq_zero] at key
     simpa using key
 
-/-- **(E1), the single-element spectral theorem.** -/
+/-- **The single-element spectral theorem.** -/
 theorem spectral_resolution (x : J) :
     ∃ (n : ℕ) (c : Fin n → J) (lam : Fin n → ℝ),
       IsOrthIdemFamily c ∧ (∀ i, c i ∈ jspan x) ∧ x = ∑ i, lam i • c i := by
@@ -480,7 +476,7 @@ theorem spectral_resolution (x : J) :
   · rw [hx, ← Finset.sum_coe_sort S (fun a => a • c a)]
     exact (Equiv.sum_comp S.equivFin.symm (fun a : {y // y ∈ S} => (a : ℝ) • c a)).symm
 
-/-- **(E1) with completeness**, the unit carried as an ordinary hypothesis. -/
+/-- **The spectral theorem with completeness**, the unit carried as an ordinary hypothesis. -/
 theorem spectral_resolution_complete (e : J) (he : ∀ y : J, e * y = y) (x : J) :
     ∃ (n : ℕ) (c : Fin n → J) (lam : Fin n → ℝ),
       IsOrthIdemFamily c ∧ (∑ i, c i) = e ∧ x = ∑ i, lam i • c i := by
@@ -527,13 +523,13 @@ open HermMul
 
 variable {d : Type*} [Fintype d] [DecidableEq d] {𝕜 : Type*} [RCLike 𝕜]
 
-/-- **(E1) live on the paper's own carrier.** -/
+/-- **The spectral theorem live on `H_d(𝕜)`.** -/
 theorem hermitian_spectral_resolution (A : HermitianMat d 𝕜) :
     ∃ (n : ℕ) (c : Fin n → HermitianMat d 𝕜) (lam : Fin n → ℝ),
       IsOrthIdemFamily c ∧ (∀ i, c i ∈ jspan A) ∧ A = ∑ i, lam i • c i :=
   spectral_resolution A
 
-/-- **(E1) with completeness, live on the paper's own carrier**: the unit is `1`. -/
+/-- **The spectral theorem with completeness, live on `H_d(𝕜)`**: the unit is `1`. -/
 theorem hermitian_spectral_resolution_complete (A : HermitianMat d 𝕜) :
     ∃ (n : ℕ) (c : Fin n → HermitianMat d 𝕜) (lam : Fin n → ℝ),
       IsOrthIdemFamily c ∧ (∑ i, c i) = 1 ∧ A = ∑ i, lam i • c i :=
@@ -548,8 +544,8 @@ section Interface
 variable {J : Type*} [NormedAddCommGroup J] [InnerProductSpace ℝ J]
 
 omit [InnerProductSpace ℝ J] in
-/-- Formal reality over an arbitrary `Finset`, from the `Fin k` form that
-`MasterTheorem/Interface.lean`'s premises carry. The two differ only by reindexing. -/
+/-- Formal reality over an arbitrary `Finset`, from the `Fin k` form. The two differ only by
+reindexing. -/
 theorem isFormallyReal_of_fin [Module ℝ J] (m : J →ₗ[ℝ] J →ₗ[ℝ] J) (hcomm : ∀ x y : J, m x y = m y x)
     (hfr : ∀ (k : ℕ) (f : Fin k → J), (∑ i, m (f i) (f i)) = 0 → ∀ i, f i = 0) :
     letI : NonUnitalNonAssocCommRing J := ringOfBilinear m hcomm
@@ -565,7 +561,7 @@ theorem isFormallyReal_of_fin [Module ℝ J] (m : J →ₗ[ℝ] J →ₗ[ℝ] J)
     exact hsum
   simpa using hfr s.card (fun k => f (s.equivFin.symm k)) key (s.equivFin ⟨i, hi⟩)
 
-/-- **(E1) in `MasterTheorem/Interface.lean`'s own vocabulary**: the Jordan product as a bundled
+/-- **The spectral theorem in bilinear-map vocabulary**: the Jordan product as a bundled
 bilinear map, the Jordan identity and formal reality as hypotheses in that vocabulary, and the
 conclusion stated without mentioning any ring instance.
 

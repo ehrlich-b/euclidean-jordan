@@ -171,19 +171,19 @@ theorem IsEffect.add_of_le_unit {a b : V} (ha : IsEffect a) (hb : IsEffect b)
     (hab : a + b ≤ 𝟙) : IsEffect (a + b) :=
   ⟨add_nonneg ha.1 hb.1, hab⟩
 
-/-! ## `lem:span`: the effects span, and linear maps are determined on them
+/-! ## The effects span, and linear maps are determined on them
 
-The article proves the spanning property through the order-unit *norm* — if `‖v‖ ≤ ½`
+The textbook route proves the spanning property through the order-unit *norm* — if `‖v‖ ≤ ½`
 then `0 ≤ ½𝟙 + v ≤ 𝟙`, so the effects contain a ball about `½𝟙`.  That route needs the
-carried norm to *be* the order-unit norm, which this interface deliberately does not
+carried norm to *be* the order-unit norm, which this class deliberately does not
 assert (see the class docstring), and needs the Archimedean property proper rather than
 the order-unit boundedness the `archimedean` field carries.
 
-The two conclusions the article draws — that the effects span and that linear maps
-agreeing on effects are equal — do not need either.  They follow from order-unit
-boundedness alone, which is what is proved here: strictly more general than the
-norm route, and available at exactly the interface's own strength.  The ball clause
-itself is *not* formalized; it is the article's route, not its content. -/
+The two conclusions — that the effects span and that linear maps agreeing on effects are
+equal — do not need either.  They follow from order-unit boundedness alone, which is what is
+proved here: strictly more general than the norm route, and available at exactly this class's
+own strength.  The ball clause itself is *not* formalized; it is the textbook route, not its
+content. -/
 
 /-- Nonnegative scalars preserve nonnegativity. -/
 theorem smul_nonneg' {r : ℝ} (hr : 0 ≤ r) {a : V} (ha : (0 : V) ≤ a) :
@@ -204,7 +204,7 @@ theorem isEffect_smul_unit {r : ℝ} (hr0 : 0 ≤ r) (hr1 : r ≤ 1) :
     IsEffect (r • (𝟙 : V)) :=
   isEffect_smul hr0 hr1 isEffect_unit
 
-/-- **`lem:span`, spanning clause.**  The effects span the whole space.  Proof from
+/-- **The spanning clause.**  The effects span the whole space.  Proof from
 order-unit boundedness only: bound `x` above by `r • 𝟙` and `-x` above by `s • 𝟙`, so
 that `x + s • 𝟙` is nonnegative and below `(r+s) • 𝟙`; rescaling by
 `c = r + s + 1 > 0` lands it in the effects, and `x = c • (that) - s • 𝟙` with `𝟙`
@@ -241,26 +241,24 @@ theorem span_isEffect_eq_top :
     (Submodule.smul_mem _ _ (Submodule.subset_span hy))
     (Submodule.smul_mem _ _ (Submodule.subset_span isEffect_unit))
 
-/-- **`lem:span`, extensionality clause.**  Two linear maps agreeing on the effects are
-equal.  This is the use the article makes of the spanning property. -/
+/-- **The extensionality clause.**  Two linear maps agreeing on the effects are
+equal.  This is what the spanning property is normally put to use for. -/
 theorem linearMap_eq_of_eq_on_effects {W : Type*} [AddCommGroup W] [Module ℝ W]
     (f g : V →ₗ[ℝ] W) (h : ∀ a : V, IsEffect a → f a = g a) : f = g :=
   LinearMap.ext_on span_isEffect_eq_top (fun a ha => h a ha)
 
-/-- **The Archimedean property**, in the sense the article's "order unit space" carries and
-this class does not.
+/-- **The Archimedean property**, in the sense the standard definition of an order unit space
+carries and this class does not.
 
 The class's `archimedean` field is order-unit *boundedness* only — every element is under
 *some* multiple of the unit.  This is the genuine Archimedean squeeze: an element under
 *every* positive multiple of the unit is nonpositive.  The two are different, and the
-difference is exactly what the second-argument homogeneity ladder consumes at its last step.
+difference is what a homogeneity argument consumes at its last step.
 
-It is supplied as an explicit `Prop` rather than added to the class for two reasons.
-`AxiomAudit.lean` Layer 5 freezes the printed constructor type of
-`SequentialProductCore.mk`, so extending the class would break the audit.  More importantly,
-this *is* part of the definition of the article's order unit space — not a located stand-in
-for a cited result — so a row proved under it still counts as formalized at the article's own
-generality. -/
+★ It is supplied as an explicit `Prop` rather than added to the class, so that any theorem
+needing it says so in its own statement.  Nothing is given up by that: the Archimedean property
+*is* part of the standard definition of an order unit space — not a stand-in for a cited
+result — so a theorem proved under it is proved at the standard generality. -/
 def IsArchimedean (V : Type*) [OrderUnitSpace V] : Prop :=
   ∀ x : V, (∀ ε : ℝ, 0 < ε → x ≤ ε • ousUnit) → x ≤ 0
 
@@ -296,15 +294,11 @@ theorem arch_of_archNat {V : Type*} [OrderUnitSpace V] (h : IsArchNat V) :
 
 /-- **`IsArchimedean` is exactly the textbook notion — neither stronger nor weaker.**
 
-This matters for honesty, not for any proof: rows proved under `IsArchimedean` (abstract
-`lem:homog`(ii), `lem:cone-ext`) are claimed to be at the article's own generality on the
-grounds that the Archimedean property is *part of the definition* of the article's order unit
-space rather than a located stand-in for a cited result. That defense is only as good as the
-claim that this `Prop` is the standard condition — so here it is, machine-checked in both
-directions against the `ℕ` form.
-
-Contributed by the ARC-6 cold reviewer, which proved the equivalence unprompted; it is the
-kind of check self-review does not generate, because the author already believes the claim. -/
+This matters for honesty, not for any proof.  A theorem proved under `IsArchimedean` is claimed
+to hold at the standard generality of an order unit space, on the grounds that the Archimedean
+property is *part of the standard definition* rather than a stand-in for a cited result.  That
+defence is only as good as the claim that this `Prop` is the standard condition — so here it
+is, machine-checked in both directions against the `ℕ` form. -/
 theorem arch_iff {V : Type*} [OrderUnitSpace V] : IsArchimedean V ↔ IsArchNat V :=
   ⟨archNat_of_arch, arch_of_archNat⟩
 

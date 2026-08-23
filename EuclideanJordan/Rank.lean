@@ -19,15 +19,12 @@ into a *Jordan frame* — every member primitive, and the family complete — an
 ★ **Frame conjugacy is not proved and is not needed.**  "All Jordan frames have the same
 cardinality" looks like a prerequisite — "rank `n ≥ 3`" seems meaningless before it — and its
 classical proof (Faraut–Korányi Thm IV.2.5, conjugacy of frames under `Aut(J)`) is a chapter of
-its own.  The direction saves it.  The article *defines* the rank as the size of a Jordan frame
-("A *Jordan frame* is a complete system of orthogonal primitive idempotents
-`F = {p₁, …, pₙ}`, `∑ᵢ pᵢ = e`; `n` is the rank of `J`" —
-`landing/papers/twist-normal-form/main.tex`, section labelled `sec:eja`, lines 317-320 on
-2026-08-22), so the article's hypothesis "rank `= n`" **implies** "there exists a Jordan frame
-of cardinality `n`".  Taking the latter as the Lean
-hypothesis makes the Lean theorem weaker or equal, which is the correct direction for an
-import; and well-definedness falls out downstream, since once `J ≅ H_n(K)` the dimension pins
-`n`.
+its own.  The direction saves it.  The rank is *defined* as the size of a Jordan frame — a complete
+system of orthogonal primitive idempotents `F = {p₁, …, pₙ}` with `∑ᵢ pᵢ = e` (FK IV.2) — so a
+hypothesis "rank `= n`" **implies** "there exists a Jordan frame of cardinality `n`".  Taking
+the latter as the Lean hypothesis makes the Lean theorem weaker or equal, which is the correct
+direction for an import; and well-definedness falls out downstream, since once `J ≅ H_n(K)` the
+dimension pins `n`.
 
 ★ So this file's `rank` is deliberately **not** the load-bearing object, and downstream modules
 should carry a `JordanFrame J n` as *data* rather than reason about the number `rank J`.  What
@@ -50,7 +47,6 @@ without restating it.
 
 ## Scope
 
-**No manifest row moves.**  This is substrate for the Jordan–von Neumann–Wigner campaign.
 -/
 
 noncomputable section

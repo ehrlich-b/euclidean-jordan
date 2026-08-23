@@ -11,29 +11,26 @@ set_option linter.style.longLine false
 /-!
 # The Euclidean Jordan algebra class
 
-The abstract modules of the `EJA/` layer built before this one — `Peirce`, `PeirceMul`,
+The abstract modules of this library built before this one — `Peirce`, `PeirceMul`,
 `Orthogonal`, `Frame`, `Power`, `PowerAssoc`, `FormallyReal`, `Subalgebra`, `Block`, `Pattern`
 and `Spectral` — state their hypotheses as a *tuple* drawn from
 `[NonUnitalNonAssocCommRing J] [IsCommJordan J] [Module ℝ J] [IsScalarTower ℝ J J]
 [IsFormallyReal J] [Module.Finite ℝ J]`, each module taking the sub-tuple it needs; or — on the
 Euclidean side of `EuclideanJordan/Order.lean` and in `Spectral`'s interface section — as a bilinear map
-`m : J →ₗ[ℝ] J →ₗ[ℝ] J` carrying `hcomm`/`hjordan`/`hassoc` as ordinary hypotheses.  (`Witness`,
-`ConcreteInstance`, `InterfaceInstance` and `Spectral`'s concrete section state theirs over
-`HermitianMat` or over `EJAComparison` instead.)  Both abstract vocabularies are correct and neither is a *class*, so a theorem
-about a Euclidean Jordan algebra cannot be stated by naming one.
+`m : J →ₗ[ℝ] J →ₗ[ℝ] J` carrying `hcomm`/`hjordan`/`hassoc` as ordinary hypotheses.  (`Witness`
+and `Spectral`'s concrete section state theirs over `HermitianMat` instead.)  Both abstract
+vocabularies are correct and neither is a *class*, so a theorem about a Euclidean Jordan
+algebra cannot be stated by naming one.
 
 This file names one.  `EuclideanJordanAlgebra J` is a real inner-product space with a
 commutative bilinear product with unit, satisfying the Jordan identity and the associativity of
-the inner product — Faraut–Korányi's definition (FK III.1), which is also the definition the
-paper's two flagship rows carry as their hypothesis
-(`landing/papers/twist-normal-form/main.tex`, section labelled `sec:eja`, lines 303-307 on
-2026-08-22).
+the inner product — Faraut–Korányi's definition (FK III.1).
 
-★ **Hypothesis direction.**  The class is *weaker* than the article's definition in two
+★ **Hypothesis direction.**  The class is *weaker* than the textbook definition in two
 respects, which is the correct direction for an import — a theorem proved over this class
-applies to the article's setting, not the other way round.  First, finite-dimensionality is
-folded into the article's definition and is carried here as a separate `[FiniteDimensional ℝ J]`
-argument.  Second, the article fixes the inner product to be the trace form
+applies to the textbook setting, not the other way round.  First, finite-dimensionality is
+folded into the textbook definition and is carried here as a separate `[FiniteDimensional ℝ J]`
+argument.  Second, a common presentation fixes the inner product to be the trace form
 `⟪x, y⟫ = tr(x ∘ y)` for the Jordan trace, whereas the class asks only that *some*
 positive-definite associative inner product exist.  `inner_mul_one` below shows the gap is
 smaller than it looks: any associative inner product satisfies `⟪x ∘ y, 1⟫ = ⟪x, y⟫`, so it *is*
@@ -78,8 +75,7 @@ hypothesis turns out to be unused.
 
 ## Scope
 
-**No manifest row moves.**  This file is substrate, and almost all of it is repackaging: the two
-restatements at the end (`spectral_resolution_complete'`, `peirce_add_add'`) discharge the claim
+Almost all of this file is repackaging: the two restatements at the end (`spectral_resolution_complete'`, `peirce_add_add'`) discharge the claim
 that the existing layer is reachable from the class, and are not new results.
 
 ★ Two declarations are *not* repackaging, and the file should not be described as if they were.
@@ -240,7 +236,7 @@ theorem jmulₗ_formallyReal (k : ℕ) (f : Fin k → J) (h : (∑ i, jmulₗ J 
 
 /-! ## The existing layer, restated over the class -/
 
-/-- **(E1) with completeness, over the class.**  `EuclideanJordan/Spectral.lean`'s
+/-- **The spectral theorem with completeness, over the class.**  `EuclideanJordan/Spectral.lean`'s
 `spectral_resolution_complete` carries the unit as an explicit hypothesis `he : ∀ y, e ∘ y = y`
 because it has no `One`; the class supplies it. -/
 theorem spectral_resolution_complete' [FiniteDimensional ℝ J] (x : J) :

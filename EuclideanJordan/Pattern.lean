@@ -10,8 +10,6 @@ set_option linter.style.longLine false
 /-!
 # The Faraut–Korányi block pattern, forced by three constraints
 
-**ARC-9 block 9.18, 2026-08-13.**
-
 `EuclideanJordan/Block.lean` characterises the rank-two block `J₁(p+q)`. This file does the frame-level
 analogue, but as a **constraint on eigenvalue patterns** rather than as an assembled direct
 sum — which is both what is provable here and what the FK block structure actually *is*.

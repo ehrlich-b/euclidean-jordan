@@ -190,8 +190,8 @@ end Cone
 
 /-! ## The order unit space
 
-From here the ambient structure is `ComparisonSetup`'s: a finite-dimensional real inner
-product space carrying the Jordan product as a bundled bilinear map. -/
+From here the ambient structure is a finite-dimensional real inner product space carrying the
+Jordan product as a bundled bilinear map. -/
 
 section OrderUnit
 
@@ -266,8 +266,8 @@ theorem le_ofBilinear (x y : J) :
 theorem ousUnit_ofBilinear :
     @OrderUnitSpace.ousUnit J (orderUnitSpaceOfBilinear m hcomm hjordan hfr e he) = e := rfl
 
-/-- The effect space at EJA generality — the predicate every `SequentialProductOn` axiom is
-guarded by, now expressible on a Euclidean Jordan algebra. -/
+/-- The effect space at EJA generality: the interval `[0, e]`, unfolded to the two cone
+conditions that define it. -/
 theorem isEffect_ofBilinear (a : J) :
     @OrderUnitSpace.IsEffect J (orderUnitSpaceOfBilinear m hcomm hjordan hfr e he) a
       ↔ IsSoS m a ∧ IsSoS m (e - a) := by
@@ -426,8 +426,8 @@ variable [FiniteDimensional ℝ J]
 positive multiple of the unit is nonpositive.
 
 This is strictly stronger than the class's `archimedean` field, which is order-unit
-boundedness only; ARC-6 proved `lem:homog`(ii) and `lem:cone-ext` carrying `IsArchimedean` as
-a hypothesis, and until now `H_n(𝕜)` was the only carrier discharging it. -/
+boundedness only.  ★ It is proved here at EJA generality; before this, `H_n(𝕜)` was the only
+carrier known to satisfy it, so results assuming `IsArchimedean` had a single model. -/
 theorem isArchimedean_ofBilinear
     (hcomm : ∀ x y : J, m x y = m y x)
     (hjordan : ∀ a b : J, m (m a b) (m a a) = m a (m b (m a a)))
@@ -456,9 +456,9 @@ theorem isArchimedean_ofBilinear
     exact isSoS_zero
   · exact isSoS_smul_idem (by linarith [hlam i hi]) (hidem i)
 
-/-- **The cone of the order is the cone of squares** — `nonneg_iff_squares` as
-`WallCertificates/eja-gated.lean`'s `JBPremises` pins it, now a theorem rather than the
-reading a definition would have had to assume.
+/-- **The cone of the order is the cone of squares.**  The two readings of `0 ≤ x` — a sum of
+squares, and a single square — coincide, so a development that *defines* positivity as "is a
+square" agrees with the one built here; that agreement is a theorem rather than a stipulation.
 
 The forward direction is the whole content: a sum of squares has nonnegative coefficients, so
 `∑ √(lam i) • q i` squares back to it by orthogonality. -/
@@ -518,7 +518,7 @@ open ComplexOrder
 
 variable {n : Type*} [Fintype n] [DecidableEq n] {𝕜 : Type*} [RCLike 𝕜]
 
-/-- **The Euclidean hypothesis, live on the paper's own carrier.**  Both sides are
+/-- **The Euclidean hypothesis, live on `H_n(𝕜)`.**  Both sides are
 `½(Tr[ABC] + Tr[BAC])` after `Matrix.trace_mul_cycle`. -/
 theorem hermitian_jordan_assoc (A B C : HermitianMat n 𝕜) :
     inner ℝ (jordanBilinG 𝕜 A B) C = inner ℝ B (jordanBilinG 𝕜 A C) := by
@@ -652,7 +652,7 @@ theorem hermitian_nonneg_le_isSoS {A : HermitianMat n 𝕜} (hA : 0 ≤ A) :
       hermitian_jordan_assoc hidem horth hxe hi ?_
     exact HermitianMat.inner_ge_zero (hermitian_idem_nonneg (hidem i)) hA
 
-/-- **The abstract cone is the Loewner cone on the paper's own carrier.** -/
+/-- **The abstract cone is the Loewner cone on `H_n(𝕜)`.** -/
 theorem hermitian_isSoS_iff_nonneg (A : HermitianMat n 𝕜) :
     IsSoS (jordanBilinG 𝕜) A ↔ 0 ≤ A :=
   ⟨hermitian_isSoS_le_nonneg, hermitian_nonneg_le_isSoS⟩

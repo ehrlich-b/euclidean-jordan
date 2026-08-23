@@ -10,11 +10,9 @@ set_option linter.style.longLine false
 /-!
 # Formal reality, and the absence of nilpotents
 
-**ARC-9 block 9.10, 2026-08-12.**
-
 A Euclidean Jordan algebra is a finite-dimensional real Jordan algebra that is **formally
 real**: a sum of squares vanishes only if every summand does. This file adds that hypothesis
-as a mixin and draws the consequence that the spectral theorem (E1) needs first —
+as a mixin and draws the consequence the spectral theorem needs first —
 **`nilpotent ⟹ zero`**.
 
 The nilpotence result is the first place in this development where **Albert's theorem does
@@ -36,12 +34,10 @@ spectral theorem additionally needs `ℝ[x]` to be finite-dimensional and reduce
 classification of finite-dimensional reduced commutative `ℝ`-algebras. Formal reality is what
 supplies "reduced"; the rest is not built.
 
-★★ **CLOSED THE SAME DAY, and the paragraph that stood here is worth keeping in outline.** It
-read: *"No non-vacuity witness is supplied for `IsFormallyReal` … every theorem in this file is
-conditional on a hypothesis with no carrier in this tree."* True when written, false within the
-hour: `EuclideanJordan/Witness.lean` now carries `instIsFormallyReal : IsFormallyReal (HermitianMat d 𝕜)`,
-so both theorems below are live on the paper's own carrier
-(`hermitian_eq_zero_of_jpow_eq_zero`).
+★ **The hypothesis has a carrier.**  `EuclideanJordan/Witness.lean` carries
+`instIsFormallyReal : IsFormallyReal (HermitianMat d 𝕜)`, so both theorems below are live on
+`H_d(𝕜)` (`hermitian_eq_zero_of_jpow_eq_zero`); neither is conditional on a premise nothing
+satisfies.
 
 ★ The proof needed nothing new — `inner_self_nonneg` and `InnerProductCore.definite` are
 vendored and `symmMul_self` says the Jordan square *is* the matrix square. What was missing was

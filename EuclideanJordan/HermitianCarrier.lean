@@ -23,11 +23,10 @@ This file supplies the base model.  `H_n(𝕜)` — Hermitian matrices over an `
 the symmetrized product `A ∘ B = ½(AB + BA)` and the real trace form — is a
 `EuclideanJordanAlgebra`.
 
-★ **This is the same exposure ARC-6 shipped and had to repair.**  Two abstract rows landed
-FORMALIZED carrying `IsArchimedean` as a hypothesis with no carrier known to satisfy it;
-`HermitianMat.isArchimedean` was proved to retire that caveat, and `EuclideanJordan/Witness.lean`'s
-`instIsFormallyReal` and `diagFrame_orthIdem` retired it for `IsFormallyReal` and
-`IsOrthIdemFamily`.
+★ **This is the same exposure the layer has had to close for every other hypothesis it carries.**
+An abstract theorem whose hypothesis no carrier is known to satisfy is worth nothing;
+`EuclideanJordan/Witness.lean`'s `instIsFormallyReal` and `diagFrame_orthIdem` close it for
+`IsFormallyReal` and `IsOrthIdemFamily`, and this file closes it for `EuclideanJordanAlgebra`.
 
 ★ The class was **not** the only unwitnessed hypothesis left in the layer, and an earlier draft
 of this docstring said it was.  `EuclideanJordan/Rank.lean`'s `IsPrimitive` and `JordanFrame` had no witness
@@ -43,8 +42,8 @@ Every one of the class's six field obligations was already proved in the tree, i
 | class field | discharged by |
 | --- | --- |
 | `mul_comm` | `HermitianMat.symmMul_comm` |
-| `add_mul` | bilinearity of `Necessity.jordanBilinG` |
-| `smul_mul` | bilinearity of `Necessity.jordanBilinG` |
+| `add_mul` | bilinearity of `EuclideanJordan/HermitianBilin.lean`'s `jordanBilinG` |
+| `smul_mul` | bilinearity of `EuclideanJordan/HermitianBilin.lean`'s `jordanBilinG` |
 | `one_mul` | `HermitianMat.one_symmMul` |
 | `jordan` | `EuclideanJordan/Order.lean`'s `hermitian_jordan_id` (the vendored `IsCommJordan`) |
 | `inner_assoc` | `EuclideanJordan/Order.lean`'s `hermitian_jordan_assoc` |
@@ -72,17 +71,13 @@ and `EuclideanJordan/Order.lean`'s two `open HermMul` proofs — `hermitian_jord
 ★ Two things this does *not* claim.  It is not claimed that the collision is invisible: instance
 search does return a different term inside `open HermMul` once this module is imported, and a
 proof that pins the instance by name rather than by its product would notice.  And it is not
-claimed that anything currently pays that cost.  ★ **"No module in the tree imports this one" was
-true when written and stopped being true on 2026-08-23**: `EuclideanJordan/CoordinatizeWitness.lean` imports
-this file, and navigates the collision rather than avoiding it — it opens `HermMul` and bridges
-with `hermitian_mul_eq_symmMul`.  The *conclusion* is unaffected, because imports are directional:
-none of the four `open HermMul` sites imports that module, so they still see exactly what they saw
-before.  ★ Three of them, `EuclideanJordan/Order.lean`, `EuclideanJordan/Spectral.lean` and `EuclideanJordan/Witness.lean`, are
-strictly *upstream* — this file's import closure contains them.  The fourth,
-`EuclideanJordan/ConcreteInstance.lean`, is not: it is a **sibling**, reached through
-`EuclideanJordan/InterfaceInstance.lean` and `EuclideanJordan/Bridge.lean`, which nothing here imports.  The conclusion
-is the same for both kinds — neither an upstream module nor a sibling can see this instance —
-but "all upstream" was wrong and is the sort of thing a later reader would rely on.
+claimed that anything currently pays that cost.  ★ Every `open HermMul` site in this library —
+`EuclideanJordan/Order.lean`, `EuclideanJordan/Spectral.lean` and `EuclideanJordan/Witness.lean` —
+is strictly *upstream* of this file: this file's import closure contains all three, and imports
+are directional, so none of them can see this instance.  ★ A **downstream** module that both
+imports this file and opens `HermMul` is a different matter: it would see the collision, and would
+have to navigate it rather than avoid it, bridging with `hermitian_mul_eq_symmMul`.  That does not
+change what the three sites above see.
 
 ★ One elaboration trap, recorded because it cost a probe round.  Inside the structure-instance
 notation, `simpa only [...] using e` **fails** on fields whose statement is in `*` form while `e`
@@ -94,8 +89,8 @@ from such a message that the product is wrong.
 
 ## Scope
 
-**No manifest row moves.**  This file is substrate.  What changes is that the M3/M4 results are
-now known to be about a nonempty class: `hermitian_exists_jordanFrame` and
+This file is substrate: it proves no new theorem about Jordan algebras.  What changes is that the
+M3/M4 results are now known to be about a nonempty class: `hermitian_exists_jordanFrame` and
 `hermitian_frameBlock_isInternal` are `exists_jordanFrame` and `frameBlock_isInternal` read on
 `H_n(𝕜)`.
 
@@ -143,8 +138,8 @@ theorem hermitian_symmMul_jordan (A B : HermitianMat n 𝕜) :
 /-! ## The instance -/
 
 /-- ★★★ **`H_n(𝕜)` is a Euclidean Jordan algebra.**  The class of `EuclideanJordan/Class.lean`, on the
-paper's own carrier, at the generality `EuclideanJordan/Order.lean` uses: any `RCLike` scalar field and any
-finite decidable index type. -/
+Hermitian-matrix carrier, at the generality `EuclideanJordan/Order.lean` uses: any `RCLike` scalar
+field and any finite decidable index type. -/
 instance instEuclideanJordanAlgebraHermitianMat :
     EuclideanJordanAlgebra (HermitianMat n 𝕜) where
   mul := HermitianMat.symmMul
@@ -164,8 +159,8 @@ Inhabitedness alone would be satisfied by any product making the fields true.  T
 /-- The class's product on `H_n(𝕜)` is `HermitianMat.symmMul`. -/
 theorem hermitian_mul_eq_symmMul (A B : HermitianMat n 𝕜) : A * B = A.symmMul B := rfl
 
-/-- The class's product on `H_n(𝕜)` is `Necessity.jordanBilinG`, the bilinear map the paper's
-`SequentialProduct` layer runs on. -/
+/-- The class's product on `H_n(𝕜)` is `jordanBilinG`, the bundled bilinear form of the same
+product. -/
 theorem hermitian_mul_eq_jordanBilinG (A B : HermitianMat n 𝕜) :
     A * B = jordanBilinG 𝕜 A B := rfl
 
@@ -193,8 +188,8 @@ instance instNontrivialHermitianMat [Nonempty n] : Nontrivial (HermitianMat n �
 
 /-! ## M3 and M4 on the carrier
 
-The two campaign results now read on a live object rather than on a class with no known
-inhabitant.  Neither proof is new: each is the abstract theorem with `J := H_n(𝕜)`. -/
+The two results now read on a live object rather than on a class with no known inhabitant.
+Neither proof is new: each is the abstract theorem with `J := H_n(𝕜)`. -/
 
 /-- **(M3) on `H_n(𝕜)`.**  `EuclideanJordan/FrameExists.lean`'s `exists_jordanFrame`, instantiated.  The
 finite-dimensionality it needs is `HermitianMat.FiniteDimensional`; the nontriviality is

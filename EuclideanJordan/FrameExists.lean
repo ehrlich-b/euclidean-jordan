@@ -11,8 +11,7 @@ set_option linter.style.longLine false
 # Every nontrivial finite-dimensional Euclidean Jordan algebra carries a Jordan frame
 
 `EuclideanJordan/Rank.lean` defines `JordanFrame J n` — a complete family of `n` pairwise-orthogonal
-primitive idempotents — and carries it as *data*, because the article's rank hypothesis
-supplies one.  This file proves such data always exists: `exists_jordanFrame`, by strong
+primitive idempotents — and carries it as *data*, because a rank hypothesis supplies one.  This file proves such data always exists: `exists_jordanFrame`, by strong
 induction on `Module.finrank ℝ J` down the Peirce decomposition of a nontrivial idempotent.
 
 The induction itself is the expected one.  If `1` is primitive the one-element family
@@ -59,7 +58,6 @@ ambient carrier cannot be named without one.
 
 ## Scope
 
-**No manifest row moves.**  This is substrate for the Jordan–von Neumann–Wigner campaign.
 
 ★ The frame produced here carries **no claim about its cardinality**.  `exists_jordanFrame`
 existentially quantifies `n`, and `EuclideanJordan/Rank.lean`'s module docstring records why `rank J = n`

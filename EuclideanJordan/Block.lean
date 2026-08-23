@@ -10,8 +10,6 @@ set_option linter.style.longLine false
 /-!
 # The rank-two block, split into its three Peirce pieces
 
-**ARC-9 block 9.14, 2026-08-12.**
-
 For orthogonal idempotents `p, q`, the Peirce-1 space of the rank-two block `q' = p + q`
 decomposes:
 
@@ -19,8 +17,7 @@ decomposes:
 
 `exists_block_split` is the forward half and `block_mul_eq_self` the converse, so together
 they characterise `J₁(p+q)` exactly. This is the Faraut–Korányi coherence-block structure at
-the smallest interesting size, and it is what `MasterTheorem/Coalescence.lean`'s `J2` and
-`IsBlockElt` predicates are *about*.
+the smallest interesting size.
 
 ## The argument
 

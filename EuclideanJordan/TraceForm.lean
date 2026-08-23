@@ -22,21 +22,20 @@ such an algebra Euclidean without any inner product having been supplied.
 `EuclideanJordan/Order.lean`'s Euclidean section — `inner_mul_self_nonneg_of_idem`, `inner_left_coeff`,
 `nonneg_coeff_of_isSoS`, `isArchimedean_ofBilinear`, `isSoS_iff_exists_sq` — takes the associativity
 of the **ambient** inner product as a hypothesis, `hassoc : ∀ x y z, ⟪m x y, z⟫ = ⟪y, m x z⟫`.  The
-tree's two EJA carriers discharge it by hand — `H_n(𝕜)` through `hermitian_jordan_assoc`
-(`EuclideanJordan/HermitianCarrier.lean`) and `h₃(𝕆)` through `albert_inner_jordanMul_assoc`
-(`EuclideanJordan/AlbertCarrier.lean`).  `MasterTheorem/Interface.lean`'s `ComparisonSetup`
-cannot: it carries a `NormedAddCommGroup`/`InnerProductSpace` pair on `J` and a Jordan product
-`jordan` as an unrelated field, with **no** compatibility between them, and
-`WallCertificates/eja-gated.lean`'s `JBPremises` adds the Jordan identity, formal reality and the
-cone-of-squares reading of `nonneg` — not associativity.  So a proof that has to run inside those
-hypotheses has no associative form to pair against, and every one of the six results above is
-inapplicable as stated.
+concrete carrier `H_n(𝕜)` discharges it by hand, through `hermitian_jordan_assoc`
+(`EuclideanJordan/HermitianCarrier.lean`).  ★ An *abstract* consumer generally cannot.  A
+structure that carries a `NormedAddCommGroup`/`InnerProductSpace` pair on `J` and a Jordan
+product as an unrelated bilinear field has **no** compatibility between the two, and adding the
+Jordan identity, formal reality and a cone-of-squares reading of positivity does not supply one:
+associativity of the inner product is an independent assumption.  So a proof that has to run
+inside those hypotheses has no associative form to pair against, and every one of the six results
+above is inapplicable as stated.
 
 This file builds the missing form *from the algebra*.  Nothing here mentions a norm or an inner
 product; the ambient structure is `EuclideanJordan/Peirce.lean`'s (a commutative Jordan ring that is an
 `ℝ`-module), plus finite-dimensionality and formal reality where the spectral theorem is used.
-A consumer working under `ComparisonSetup` installs `EuclideanJordan/Bridge.lean`'s `ringOfBilinear` and gets
-`traceForm` on the nose.
+A consumer working in bilinear-map vocabulary installs `EuclideanJordan/Bridge.lean`'s
+`ringOfBilinear` and gets `traceForm` on the nose.
 
 ## The associativity argument
 

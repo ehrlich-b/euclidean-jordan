@@ -95,7 +95,6 @@ zero.
 
 ## Scope
 
-**No manifest row moves.**  This is substrate for the Jordan–von Neumann–Wigner campaign.
 -/
 
 noncomputable section
