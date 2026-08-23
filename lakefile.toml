@@ -16,3 +16,27 @@ rev = "v4.33.0"
 
 [[lean_lib]]
 name = "EuclideanJordan"
+
+[[lean_lib]]
+name = "KoecherChallenge"
+
+[[lean_lib]]
+name = "KoecherSolution"
+
+[[lean_lib]]
+name = "SpectralChallenge"
+
+[[lean_lib]]
+name = "SpectralSolution"
+
+[[lean_lib]]
+name = "TraceFormChallenge"
+
+[[lean_lib]]
+name = "TraceFormSolution"
+
+[[lean_lib]]
+name = "FramePeirceChallenge"
+
+[[lean_lib]]
+name = "FramePeirceSolution"

@@ -1,0 +1,6 @@
+{
+  "challenge_module": "TraceFormChallenge",
+  "solution_module": "TraceFormSolution",
+  "theorem_names": [],
+  "permitted_axioms": ["propext", "Quot.sound", "Classical.choice"]
+}

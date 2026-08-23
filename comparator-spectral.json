@@ -1,0 +1,6 @@
+{
+  "challenge_module": "SpectralChallenge",
+  "solution_module": "SpectralSolution",
+  "theorem_names": [],
+  "permitted_axioms": ["propext", "Quot.sound", "Classical.choice"]
+}
