@@ -86,8 +86,10 @@ Positive-definiteness is not stated as a field: it is already part of `InnerProd
 Formal reality is not a hypothesis either — it follows from the associativity of the inner
 product, by pairing a vanishing sum of squares against `1`.
 
-★ **Primitivity is used only by the second theorem.**  Nothing in `frameBlock_isInternal` needs
-it; the blocks of a merely orthogonal complete idempotent family already decompose `J`.  It is
+★ **Primitivity is a formal hypothesis of both theorems; only the second one spends it.**
+`JordanFrame` carries primitivity, so `frameBlock_isInternal` assumes it formally even though its
+proof never uses it.  The stronger statement — that the blocks of a merely orthogonal complete
+idempotent family already decompose `J` — is **not formalized here**.  It is
 `dim V_{ii} = 1` that cashes primitivity out, and that is why the two theorems are stated
 together: the decomposition is useless for classification without the one-dimensionality.
 
@@ -282,7 +284,8 @@ independence *and* spanning.
 
 Reference: J. Faraut and A. Korányi, *Analysis on Symmetric Cones*, Oxford 1994, Theorem IV.2.1.
 
-No dimension hypothesis is needed, and no primitivity is used: see the module docstring. -/
+No dimension hypothesis is needed.  Primitivity remains a *formal hypothesis* of this statement —
+it is carried by `JordanFrame` — but the proof does not spend it: see the module docstring. -/
 theorem frameBlock_isInternal (F : JordanFrame J n) : DirectSum.IsInternal (frameBlock F) := by
   let _lib : EuclideanJordan.EuclideanJordanAlgebra J :=
     { toMul := inferInstance
