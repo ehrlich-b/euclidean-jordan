@@ -199,7 +199,7 @@ variable {J : Type*} [NormedAddCommGroup J] [InnerProductSpace ℝ J] [FiniteDim
 variable {m : J →ₗ[ℝ] J →ₗ[ℝ] J}
 
 /-- **Order-unit boundedness, read off the spectral resolution.**  This is the field the EJA
-layer had no way to supply before `EJA/Spectral.lean`. -/
+layer had no way to supply before `EuclideanJordan/Spectral.lean`. -/
 theorem exists_isSoS_smul_unit_sub
     (hcomm : ∀ x y : J, m x y = m y x)
     (hjordan : ∀ a b : J, m (m a b) (m a a) = m a (m b (m a a)))
@@ -309,7 +309,7 @@ variable {m : J →ₗ[ℝ] J →ₗ[ℝ] J}
 /-- **`L_c` is a positive operator for an idempotent `c`.**
 
 `L_c = P₁(c) + ½ P_{1/2}(c)` on the nose, and both Peirce projections are idempotent
-(`EJA/Peirce.lean`'s `mul_peirceOne` feeding `peirceOne_of_eigen`) and self-adjoint (from
+(`EuclideanJordan/Peirce.lean`'s `mul_peirceOne` feeding `peirceOne_of_eigen`) and self-adjoint (from
 self-adjointness of `L_c`, which is `hassoc` at `x := c`).  A self-adjoint idempotent `P`
 satisfies `⟪P y, y⟫ = ⟪P y, P y⟫ ≥ 0`, so the sum is nonnegative.
 

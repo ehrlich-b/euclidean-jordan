@@ -134,7 +134,7 @@ theorem block_mul_eq_self {z : J} (h : (p * z = z ∧ q * z = 0)
 
 /-! ### The Peirce projections of orthogonal idempotents commute
 
-`EJA/PeirceMul.lean` named this as the ingredient missing for the frame-level joint
+`EuclideanJordan/PeirceMul.lean` named this as the ingredient missing for the frame-level joint
 decomposition: *"closing the field needs the joint Peirce decomposition over a frame, which
 needs these rules plus the commutation of the projections of distinct frame idempotents."*
 Here it is.

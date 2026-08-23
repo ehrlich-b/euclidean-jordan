@@ -5,15 +5,16 @@ Authors: Bryan Ehrlich
 -/
 import EuclideanJordan.FramePeirce
 import EuclideanJordan.Witness
+import EuclideanJordan.HermitianBilin
 
 set_option linter.style.longLine false
 
 /-!
 # A carrier for `EuclideanJordanAlgebra`
 
-`EJA/Class.lean` names the Euclidean Jordan algebra hypothesis as a class, and `EJA/Rank.lean`,
-`EJA/FrameExists.lean` and `EJA/FramePeirce.lean` state their results over it.  Until this file
-the **only** instances of that class in the tree were `EJA/PeirceSubalgebra.lean`'s two, and both
+`EuclideanJordan/Class.lean` names the Euclidean Jordan algebra hypothesis as a class, and `EuclideanJordan/Rank.lean`,
+`EuclideanJordan/FrameExists.lean` and `EuclideanJordan/FramePeirce.lean` state their results over it.  Until this file
+the **only** instances of that class in the tree were `EuclideanJordan/PeirceSubalgebra.lean`'s two, and both
 are conditional on an ambient `[EuclideanJordanAlgebra J]`, so nothing exhibited a base model:
 `exists_jordanFrame` and `frameBlock_isInternal` were universally quantified over a class no
 object was known to inhabit.
@@ -24,13 +25,13 @@ the symmetrized product `A ∘ B = ½(AB + BA)` and the real trace form — is a
 
 ★ **This is the same exposure ARC-6 shipped and had to repair.**  Two abstract rows landed
 FORMALIZED carrying `IsArchimedean` as a hypothesis with no carrier known to satisfy it;
-`HermitianMat.isArchimedean` was proved to retire that caveat, and `EJA/Witness.lean`'s
+`HermitianMat.isArchimedean` was proved to retire that caveat, and `EuclideanJordan/Witness.lean`'s
 `instIsFormallyReal` and `diagFrame_orthIdem` retired it for `IsFormallyReal` and
 `IsOrthIdemFamily`.
 
 ★ The class was **not** the only unwitnessed hypothesis left in the layer, and an earlier draft
-of this docstring said it was.  `EJA/Rank.lean`'s `IsPrimitive` and `JordanFrame` had no witness
-either — `EJA/Witness.lean` builds the diagonal matrix units but never proves one primitive, so
+of this docstring said it was.  `EuclideanJordan/Rank.lean`'s `IsPrimitive` and `JordanFrame` had no witness
+either — `EuclideanJordan/Witness.lean` builds the diagonal matrix units but never proves one primitive, so
 no `JordanFrame` had ever been constructed.  Both are witnessed at the end of this file, but by a
 separate argument, and the class instance alone would not have supplied them.
 
@@ -45,16 +46,16 @@ Every one of the class's six field obligations was already proved in the tree, i
 | `add_mul` | bilinearity of `Necessity.jordanBilinG` |
 | `smul_mul` | bilinearity of `Necessity.jordanBilinG` |
 | `one_mul` | `HermitianMat.one_symmMul` |
-| `jordan` | `EJA/Order.lean`'s `hermitian_jordan_id` (the vendored `IsCommJordan`) |
-| `inner_assoc` | `EJA/Order.lean`'s `hermitian_jordan_assoc` |
+| `jordan` | `EuclideanJordan/Order.lean`'s `hermitian_jordan_id` (the vendored `IsCommJordan`) |
+| `inner_assoc` | `EuclideanJordan/Order.lean`'s `hermitian_jordan_assoc` |
 
 The three lemmas before the instance are re-orientations, not new results: two unbundle
 `jordanBilinG`'s `LinearMap` structure, and `hermitian_symmMul_jordan` turns Mathlib's
 `lmul_comm_rmul_rmul` orientation into the class's by commuting the product twice.
 
-## The diamond `EJA/Class.lean` warned about, measured
+## The diamond `EuclideanJordan/Class.lean` warned about, measured
 
-`EJA/Class.lean` records that `instNonUnitalNonAssocCommRing` fires on any type carrying the
+`EuclideanJordan/Class.lean` records that `instNonUnitalNonAssocCommRing` fires on any type carrying the
 class, that `HermitianMat d 𝕜` already carries a `Mul` from
 `EuclideanJordan/Vendor/HermitianMat/Jordan.lean`'s `scoped instance : CommMagma`, and that
 "if one is ever declared, that scoped instance and this class's `toMul` will both be in scope
@@ -65,21 +66,21 @@ Both `Mul` structures have `HermitianMat.symmMul` as their multiplication, so wh
 search returns does not change any statement.  Concretely, inside an `open HermMul` section with
 this instance in scope, `#synth Mul (HermitianMat (Fin 2) ℂ)` returns *this* instance's `toMul`
 (the global instance outranks the opened scoped one), `HermMul.mul_eq_symmMul` still typechecks,
-and `EJA/Order.lean`'s two `open HermMul` proofs — `hermitian_jordan_id` and
+and `EuclideanJordan/Order.lean`'s two `open HermMul` proofs — `hermitian_jordan_id` and
 `hermitian_formallyReal` — still go through unaltered.
 
 ★ Two things this does *not* claim.  It is not claimed that the collision is invisible: instance
 search does return a different term inside `open HermMul` once this module is imported, and a
 proof that pins the instance by name rather than by its product would notice.  And it is not
 claimed that anything currently pays that cost.  ★ **"No module in the tree imports this one" was
-true when written and stopped being true on 2026-08-23**: `EJA/CoordinatizeWitness.lean` imports
+true when written and stopped being true on 2026-08-23**: `EuclideanJordan/CoordinatizeWitness.lean` imports
 this file, and navigates the collision rather than avoiding it — it opens `HermMul` and bridges
 with `hermitian_mul_eq_symmMul`.  The *conclusion* is unaffected, because imports are directional:
 none of the four `open HermMul` sites imports that module, so they still see exactly what they saw
-before.  ★ Three of them, `EJA/Order.lean`, `EJA/Spectral.lean` and `EJA/Witness.lean`, are
+before.  ★ Three of them, `EuclideanJordan/Order.lean`, `EuclideanJordan/Spectral.lean` and `EuclideanJordan/Witness.lean`, are
 strictly *upstream* — this file's import closure contains them.  The fourth,
-`EJA/ConcreteInstance.lean`, is not: it is a **sibling**, reached through
-`EJA/InterfaceInstance.lean` and `EJA/Bridge.lean`, which nothing here imports.  The conclusion
+`EuclideanJordan/ConcreteInstance.lean`, is not: it is a **sibling**, reached through
+`EuclideanJordan/InterfaceInstance.lean` and `EuclideanJordan/Bridge.lean`, which nothing here imports.  The conclusion
 is the same for both kinds — neither an upstream module nor a sibling can see this instance —
 but "all upstream" was wrong and is the sort of thing a later reader would rely on.
 
@@ -99,23 +100,21 @@ now known to be about a nonempty class: `hermitian_exists_jordanFrame` and
 `H_n(𝕜)`.
 
 ★ The last section goes past existence and **names a frame** on `H_n(ℂ)`: `diagJordanFrame`, the
-diagonal matrix units of `EJA/Witness.lean` reindexed along `Fintype.equivFin`.  Unlike the class
+diagonal matrix units of `EuclideanJordan/Witness.lean` reindexed along `Fintype.equivFin`.  Unlike the class
 instance, that is not repackaging: `diagFrame_isPrimitive` is the one obligation of `JordanFrame`
 that no lemma in the tree discharges — `diagFrame_orthIdem` gives `orthIdem` and `diagFrame_sum`
 gives `complete`, and `p` is data — and its proof and the four entrywise lemmas under it are
 written here.  (`hermitian_one_ne_zero` is new too, but it is three lines and reads off one
 matrix entry.)  ★ Note what primitivity is **not**: it is not
 `dim V_ii = 1`, and this file does not prove that.  Two scope limits on the frame: it is over
-`ℂ` only, because `EJA/Witness.lean`'s `diagFrame` is, and its cardinality is `Fintype.card n`,
-which is **not** proved to be the rank — `EJA/Rank.lean` proves only `card ≤ rank` and
+`ℂ` only, because `EuclideanJordan/Witness.lean`'s `diagFrame` is, and its cardinality is `Fintype.card n`,
+which is **not** proved to be the rank — `EuclideanJordan/Rank.lean` proves only `card ≤ rank` and
 `card ≤ finrank`.
 -/
 
 noncomputable section
 
 namespace EuclideanJordan
-
-open Necessity
 
 variable {n : Type*} [Fintype n] [DecidableEq n] {𝕜 : Type*} [RCLike 𝕜]
 
@@ -132,7 +131,7 @@ theorem hermitian_symmMul_smul_left (r : ℝ) (A B : HermitianMat n 𝕜) :
   simpa only [jordanBilin_applyG] using (jordanBilinG (n := n) 𝕜).map_smul₂ r A B
 
 /-- The Jordan identity in the class's orientation, `x ∘ (x² ∘ y) = x² ∘ (x ∘ y)`.
-`EJA/Order.lean`'s `hermitian_jordan_id` carries Mathlib's orientation
+`EuclideanJordan/Order.lean`'s `hermitian_jordan_id` carries Mathlib's orientation
 `(x ∘ y) ∘ x² = x ∘ (y ∘ x²)`; the two differ by commuting the product twice. -/
 theorem hermitian_symmMul_jordan (A B : HermitianMat n 𝕜) :
     A.symmMul ((A.symmMul A).symmMul B) = (A.symmMul A).symmMul (A.symmMul B) := by
@@ -143,8 +142,8 @@ theorem hermitian_symmMul_jordan (A B : HermitianMat n 𝕜) :
 
 /-! ## The instance -/
 
-/-- ★★★ **`H_n(𝕜)` is a Euclidean Jordan algebra.**  The class of `EJA/Class.lean`, on the
-paper's own carrier, at the generality `EJA/Order.lean` uses: any `RCLike` scalar field and any
+/-- ★★★ **`H_n(𝕜)` is a Euclidean Jordan algebra.**  The class of `EuclideanJordan/Class.lean`, on the
+paper's own carrier, at the generality `EuclideanJordan/Order.lean` uses: any `RCLike` scalar field and any
 finite decidable index type. -/
 instance instEuclideanJordanAlgebraHermitianMat :
     EuclideanJordanAlgebra (HermitianMat n 𝕜) where
@@ -197,14 +196,14 @@ instance instNontrivialHermitianMat [Nonempty n] : Nontrivial (HermitianMat n �
 The two campaign results now read on a live object rather than on a class with no known
 inhabitant.  Neither proof is new: each is the abstract theorem with `J := H_n(𝕜)`. -/
 
-/-- **(M3) on `H_n(𝕜)`.**  `EJA/FrameExists.lean`'s `exists_jordanFrame`, instantiated.  The
+/-- **(M3) on `H_n(𝕜)`.**  `EuclideanJordan/FrameExists.lean`'s `exists_jordanFrame`, instantiated.  The
 finite-dimensionality it needs is `HermitianMat.FiniteDimensional`; the nontriviality is
 `hermitian_one_ne_zero`. -/
 theorem hermitian_exists_jordanFrame [Nonempty n] :
     ∃ k, Nonempty (JordanFrame (HermitianMat n 𝕜) k) :=
   exists_jordanFrame (HermitianMat n 𝕜) hermitian_one_ne_zero
 
-/-- **(M4) on `H_n(𝕜)`.**  `EJA/FramePeirce.lean`'s `frameBlock_isInternal`, instantiated: a
+/-- **(M4) on `H_n(𝕜)`.**  `EuclideanJordan/FramePeirce.lean`'s `frameBlock_isInternal`, instantiated: a
 Jordan frame of `H_n(𝕜)` splits it as the internal direct sum of its diagonal and coherence
 blocks. -/
 theorem hermitian_frameBlock_isInternal {k : ℕ} (F : JordanFrame (HermitianMat n 𝕜) k) :
@@ -221,7 +220,7 @@ theorem hermitian_exists_frame_isInternal [Nonempty n] :
 
 /-! ## A named frame on `H_n(ℂ)`
 
-`EJA/Witness.lean` builds the diagonal matrix units `E_ii` and proves them orthogonal
+`EuclideanJordan/Witness.lean` builds the diagonal matrix units `E_ii` and proves them orthogonal
 idempotents summing to the unit.  That is three of `JordanFrame`'s four fields.  The missing one
 is **primitivity**, which is proved here.
 
@@ -292,7 +291,7 @@ theorem mat_eq_smul_of_diagFrame_fixed {i : n} {D : HermitianMat n ℂ}
   · rw [mat_eq_zero_of_diagFrame_fixed h (fun hc => hab (hc.1.trans hc.2.symm))]; simp [hab]
 
 /-- ★★ **The diagonal matrix units are primitive.**  The one obligation of `JordanFrame` that
-`EJA/Witness.lean` leaves open, and the only new mathematics in this file. -/
+`EuclideanJordan/Witness.lean` leaves open, and the only new mathematics in this file. -/
 theorem diagFrame_isPrimitive (i : n) : IsPrimitive (diagFrame (d := n) i) := by
   refine ⟨(diagFrame_orthIdem (d := n)).idem i, ?_, ?_⟩
   · intro h
@@ -324,7 +323,7 @@ theorem diagFrame_isPrimitive (i : n) : IsPrimitive (diagFrame (d := n) i) := by
 
 /-- ★★★ **A Jordan frame on `H_n(ℂ)`, named.**  The diagonal matrix units, reindexed along
 `Fintype.equivFin` because `JordanFrame` is `Fin`-indexed.  ★ Its cardinality `Fintype.card n`
-is **not** claimed to be the rank of the algebra — `EJA/Rank.lean` proves only that a frame's
+is **not** claimed to be the rank of the algebra — `EuclideanJordan/Rank.lean` proves only that a frame's
 cardinality is bounded by the rank and by the dimension. -/
 noncomputable def diagJordanFrame : JordanFrame (HermitianMat n ℂ) (Fintype.card n) where
   p k := diagFrame ((Fintype.equivFin n).symm k)

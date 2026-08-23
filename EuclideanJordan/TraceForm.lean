@@ -12,19 +12,19 @@ set_option linter.style.longLine false
 /-!
 # The Jordan trace form
 
-`τ(x, y) := tr(L_{x ∘ y})`, where `L_c` is the Jordan multiplication operator `EJA/Peirce.lean`
+`τ(x, y) := tr(L_{x ∘ y})`, where `L_c` is the Jordan multiplication operator `EuclideanJordan/Peirce.lean`
 carries as `mulL`.  On a finite-dimensional formally real Jordan algebra this form is symmetric,
 **associative** (`τ(x ∘ y, z) = τ(y, x ∘ z)`) and **positive definite** — which is to say, it makes
 such an algebra Euclidean without any inner product having been supplied.
 
 ## Why this file exists
 
-`EJA/Order.lean`'s Euclidean section — `inner_mul_self_nonneg_of_idem`, `inner_left_coeff`,
+`EuclideanJordan/Order.lean`'s Euclidean section — `inner_mul_self_nonneg_of_idem`, `inner_left_coeff`,
 `nonneg_coeff_of_isSoS`, `isArchimedean_ofBilinear`, `isSoS_iff_exists_sq` — takes the associativity
 of the **ambient** inner product as a hypothesis, `hassoc : ∀ x y z, ⟪m x y, z⟫ = ⟪y, m x z⟫`.  The
 tree's two EJA carriers discharge it by hand — `H_n(𝕜)` through `hermitian_jordan_assoc`
-(`EJA/HermitianCarrier.lean`) and `h₃(𝕆)` through `albert_inner_jordanMul_assoc`
-(`EJA/AlbertCarrier.lean`).  `MasterTheorem/Interface.lean`'s `ComparisonSetup`
+(`EuclideanJordan/HermitianCarrier.lean`) and `h₃(𝕆)` through `albert_inner_jordanMul_assoc`
+(`EuclideanJordan/AlbertCarrier.lean`).  `MasterTheorem/Interface.lean`'s `ComparisonSetup`
 cannot: it carries a `NormedAddCommGroup`/`InnerProductSpace` pair on `J` and a Jordan product
 `jordan` as an unrelated field, with **no** compatibility between them, and
 `WallCertificates/eja-gated.lean`'s `JBPremises` adds the Jordan identity, formal reality and the
@@ -33,9 +33,9 @@ hypotheses has no associative form to pair against, and every one of the six res
 inapplicable as stated.
 
 This file builds the missing form *from the algebra*.  Nothing here mentions a norm or an inner
-product; the ambient structure is `EJA/Peirce.lean`'s (a commutative Jordan ring that is an
+product; the ambient structure is `EuclideanJordan/Peirce.lean`'s (a commutative Jordan ring that is an
 `ℝ`-module), plus finite-dimensionality and formal reality where the spectral theorem is used.
-A consumer working under `ComparisonSetup` installs `EJA/Bridge.lean`'s `ringOfBilinear` and gets
+A consumer working under `ComparisonSetup` installs `EuclideanJordan/Bridge.lean`'s `ringOfBilinear` and gets
 `traceForm` on the nose.
 
 ## The associativity argument
@@ -68,7 +68,7 @@ Faraut–Korányi (the trace of the quadratic representation, or the sum of the 
 for a unit `e` one has `L_e = id` and so `tr(L_e) = finrank ℝ J` rather than the rank of `J` — **a
 remark, not a lemma; it is not proved below and nothing uses it.**  Nothing downstream needs the
 normalisation, and
-`EJA/Class.lean`'s `EuclideanJordanAlgebra` deliberately takes an *arbitrary* associative positive
+`EuclideanJordan/Class.lean`'s `EuclideanJordanAlgebra` deliberately takes an *arbitrary* associative positive
 definite form rather than a normalised one, so `traceForm` is admissible there as it stands.
 -/
 
@@ -131,7 +131,7 @@ section Trace
 variable {J : Type*} [NonUnitalNonAssocCommRing J] [IsCommJordan J] [Module ℝ J]
   [IsScalarTower ℝ J J]
 
-/-- `EJA/Peirce.lean`'s `mulL`, bundled as a linear map in the multiplier — which is what makes
+/-- `EuclideanJordan/Peirce.lean`'s `mulL`, bundled as a linear map in the multiplier — which is what makes
 `jtr` linear. -/
 def mulLₗ : J →ₗ[ℝ] J →ₗ[ℝ] J where
   toFun := mulL
@@ -257,7 +257,7 @@ theorem traceForm_comm (x y : J) : traceForm x y = traceForm y x := by
   simp only [traceForm_apply, mul_comm]
 
 /-- **The trace form is associative**: `τ(x ∘ y, z) = τ(y, x ∘ z)`.  This is the hypothesis
-`hassoc` that `EJA/Order.lean`'s Euclidean section and `EJA/Class.lean`'s class both take, now a
+`hassoc` that `EuclideanJordan/Order.lean`'s Euclidean section and `EuclideanJordan/Class.lean`'s class both take, now a
 theorem about a form built from the algebra alone. -/
 theorem traceForm_assoc (x y z : J) : traceForm (x * y) z = traceForm y (x * z) := by
   simp only [traceForm_apply]

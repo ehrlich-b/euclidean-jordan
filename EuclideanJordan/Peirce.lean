@@ -13,19 +13,8 @@ set_option linter.style.longLine false
 /-!
 # The Peirce decomposition at a single idempotent
 
-**(E2), the first half — ARC-9 blocks 9.2/9.3, 2026-08-12.**
-
-`EJA-DIVIDEND.md` names three deliverables for the EJA axiomatization: **(E1)** a Jordan
-spectral theorem, **(E2)** the Peirce decomposition with the Faraut–Korányi multiplication
-rules, and **(E3)** `Theta_jordan` derivable (van Imhoff–Roelands, pre-registered external).
-It records (E2) as *depending on* (E1), and (E1) as "the large piece".
-★★★ **Two corrections to that sentence, both dated after it was written.**  (E3) is the classical
-Koecher / Alfsen–Shultz theorem, not van Imhoff–Roelands' JB-generality version — `gate_E3`'s `Φ` is
-linear **by type**, settled 2026-08-22 — and it is **no longer external or a field**: `EJA/OrderAuto.lean`
-proves it in-tree on 2026-08-23.  All three gates are now proved theorems, and **no manifest row
-moved on any of them**; see `WallCertificates/eja-gated.lean`'s status block.
-
-**That dependency is false in the direction that matters, and this file is the evidence.**
+It is natural to expect the Peirce decomposition to depend on the spectral theorem. **It does
+not, in the direction that matters, and this file is the evidence.**
 The Peirce decomposition at a *given* idempotent needs the Jordan identity and the
 invertibility of `2`, and nothing else: no spectral theorem, no formal reality, no finite
 dimension, no inner product, not even a unit.
@@ -34,9 +23,9 @@ wrong — `peirce_poly` divides by `2` (`two_smul_eq_zero'`), which is why every
 it carries `Module ℝ J`. Only the *linearised identities* `two_lin1_raw`/`two_lin1_apply` are
 genuinely torsion-free, and they are, deliberately: their factor of `2` is carried in the
 statement rather than cancelled. Caught 2026-08-12 by reading the `omit` lines against this
-paragraph. What (E1) is needed for is producing idempotents — the *frame* — and
-`MasterTheorem/Interface.lean` already carries the frame as data (`ComparisonSetup.p`).
-See the ARC-9 execution record in `LEDGER.md` for the pricing this settles.
+paragraph. What the spectral theorem is needed for is *producing* idempotents — a Jordan frame — not for
+decomposing at one that is already in hand. `EuclideanJordan/FrameExists.lean` does the
+producing; this file does the decomposing.
 
 ## The mathematics
 
@@ -66,17 +55,17 @@ three eigenvalue equations, existence and uniqueness of the decomposition, and t
 trichotomy (`L_c` has no eigenvalue outside `{0, 1/2, 1}`).
 
 **Not here:** the Faraut–Korányi *multiplication rules* between Peirce components
-(`J_i ∘ J_j ⊆ …`), the decomposition relative to a whole Jordan frame, and everything
-requiring (E1). Those are the rest of (E2); nothing in this file should be read as
-covering them.
+(`J_i ∘ J_j ⊆ …`), which are `EuclideanJordan/PeirceMul.lean`, and the decomposition relative
+to a whole Jordan frame, which is `EuclideanJordan/FramePeirce.lean`. Nothing in this file
+should be read as covering them.
 
 ## References
 
 Mathlib's Jordan support (`Mathlib/Algebra/Jordan/Basic.lean`, 237 lines) is the classes
 `IsJordan` / `IsCommJordan`, five operator-commutation lemmas and two linearised
 identities. There is no idempotent theory, no Peirce decomposition and no spectral theory
-in Mathlib; per `lean-formalization-landscape` we are aware of none in any other proof
-assistant either, though we have not searched them systematically.
+in Mathlib; we are aware of none in any other proof assistant either, though we have not
+searched them systematically.
 
 * Faraut and Korányi, *Analysis on Symmetric Cones*, Prop. IV.1.1.
 * McCrimmon, *A Taste of Jordan Algebras*, §II.8.

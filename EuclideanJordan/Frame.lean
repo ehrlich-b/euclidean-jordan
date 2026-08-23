@@ -23,14 +23,14 @@ stays cited. The other three are Faraut–Korányi facts about a Jordan frame:
 | `block_mem_J2` | `V_{ij} ⊆ J₂(pᵢ + pⱼ)` | `mem_J2_of_half_half` |
 | `aOf_scalarOn` | `rᵢ = rⱼ ⟹ a(r)` is scalar on `range(pᵢ + pⱼ)` | `diagFamily_scalarOn` |
 
-**All three are theorems rather than hypotheses**, and together with `EJA/PeirceMul.lean`
+**All three are theorems rather than hypotheses**, and together with `EuclideanJordan/PeirceMul.lean`
 that settles the mathematical half of the ARC-9 block 9.2 pricing: what stands between rows
 16/17 and FORMALIZED is not Jordan theory, it is that `ComparisonSetup` does not currently
 *say* its frame is a frame.
 
 ★ **But not all three are theorems of the same depth, and the first draft of this paragraph
 claimed they were** ("all three are theorems of the Jordan identity"). Only
-`opCommute_scalarOn_frame` uses the Jordan identity — through `EJA/PeirceMul.lean`. The
+`opCommute_scalarOn_frame` uses the Jordan identity — through `EuclideanJordan/PeirceMul.lean`. The
 other two do not use it at all: `mem_J2_of_half_half` is `1/2 + 1/2 = 1`, and
 `diagFamily_scalarOn` is a `Finset` split. Their `omit` lines say so, and a reader should
 take the FK content of this file to be **one** theorem plus two pieces of bookkeeping that
@@ -61,7 +61,7 @@ instance. So the refactor is three things, not one: the four frame equations, th
 the `AxiomAudit.lean` Layer-6 constructor freeze (which must move deliberately and in the same
 commit — it exists precisely to make silent field drift fail).
 
-★★★ **THE BRIDGE IS NOW BUILT** — `EJA/Bridge.lean` (block 9.21) derives
+★★★ **THE BRIDGE IS NOW BUILT** — `EuclideanJordan/Bridge.lean` (block 9.21) derives
 `MasterTheorem.OpCommute` from the Jordan identity, by constructing the ring on the ambient
 additive group so only one `AddCommGroup` is in play. So of the three things listed above, the
 bridge is done; the frame equations and the Layer-6 freeze remain. The diagnosis that made it
@@ -72,7 +72,7 @@ possible is kept below because it is what turned a vague obstruction into a fixa
 needs `[NonUnitalNonAssocCommRing J] [Module ℝ J]`; **both supply an `AddCommGroup J` and they
 are different instances**, so with both in scope `Module ℝ J` fails to synthesise at
 `peirceOne`'s use site. It is an `AddCommGroup` diamond. Concrete carriers are unaffected —
-`EJA/Witness.lean` uses both worlds on `HermitianMat`, where the two are the same instance.
+`EuclideanJordan/Witness.lean` uses both worlds on `HermitianMat`, where the two are the same instance.
 
 ★ **The low-risk shape, for whoever does it:** an *extension* structure
 `… extends ComparisonSetup` carrying the ring/Jordan instances plus `jordan x y = x * y`,
@@ -143,7 +143,7 @@ omit [IsCommJordan J] [IsScalarTower ℝ J J] [Fintype ι] [DecidableEq ι] in
 that is, an element of the coherence block `V_{ij}` — lies in `J₂(p i + p j)`.
 
 The proof is that `1/2 + 1/2 = 1`; the content is entirely in the *definition* of `V_{ij}`
-as a joint half-eigenspace, which is what the Peirce theory of `EJA/Peirce.lean` licenses. -/
+as a joint half-eigenspace, which is what the Peirce theory of `EuclideanJordan/Peirce.lean` licenses. -/
 theorem mem_J2_of_half_half {i j : ι} {x : J} (hi : p i * x = (2 : ℝ)⁻¹ • x)
     (hj : p j * x = (2 : ℝ)⁻¹ • x) : (p i + p j) * x = x := by
   rw [add_mul, hi, hj]

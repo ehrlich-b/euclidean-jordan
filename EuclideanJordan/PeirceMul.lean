@@ -10,9 +10,7 @@ set_option linter.style.longLine false
 /-!
 # The Peirce multiplication rules
 
-**(E2), the second half — ARC-9 block 9.4, 2026-08-12.**
-
-`EJA/Peirce.lean` decomposes `J = J₁(c) ⊕ J_{1/2}(c) ⊕ J₀(c)` for an idempotent `c`. This
+`EuclideanJordan/Peirce.lean` decomposes `J = J₁(c) ⊕ J_{1/2}(c) ⊕ J₀(c)` for an idempotent `c`. This
 file proves how the three components multiply — the Faraut–Korányi relations:
 
 | | `J₁` | `J_{1/2}` | `J₀` |
@@ -21,16 +19,12 @@ file proves how the three components multiply — the Faraut–Korányi relation
 | **`J_{1/2}`** | `⊆ J_{1/2}` | `⊆ J₁ ⊕ J₀` | `⊆ J_{1/2}` |
 | **`J₀`** | `= 0` | `⊆ J_{1/2}` | `⊆ J₀` |
 
-As in `EJA/Peirce.lean`, the hypotheses are the Jordan identity and the invertibility of the
+As in `EuclideanJordan/Peirce.lean`, the hypotheses are the Jordan identity and the invertibility of the
 integers used (`2` for the commuting rules, `4` for the half-half rule): no spectral theorem,
 no formal reality, no finite dimension, no unit.
-★ Corrected 2026-08-12 from "the only hypothesis is the Jordan identity", which was the same
-overclaim `EJA/Peirce.lean`'s docstring carried — fixed there first, and found here only by
-grepping the layer for the phrase rather than trusting that one fix had covered it.
-
 ## The two ingredients
 
-`EJA/Peirce.lean` needed only the *once*-linearised Jordan identity `two_lin1_raw`. Five of
+`EuclideanJordan/Peirce.lean` needed only the *once*-linearised Jordan identity `two_lin1_raw`. Five of
 the six rules follow from a single consequence of it — **`L_x` commutes with `L_c` whenever
 `x` lies in `J₁(c)` or `J₀(c)`** (`mul_comm_of_eigen_one`, `mul_comm_of_eigen_zero`) — after
 which each rule is one rewrite.
@@ -42,25 +36,17 @@ exactly "the `1/2`-component vanishes".
 
 ## Why `opCommute_eigen_one_zero` is the one to look at
 
-`MasterTheorem/Coalescence.lean` proves `lem:coalescence` (manifest row 16) over
-`CoalescenceSetup` from four fields, of which the load-bearing one is
-`simDiag_opCommute` — *an element scalar on `range q` and an element of `J₂(q)`
-operator-commute* — carried as a cited Faraut–Korányi hypothesis. Its single-idempotent
-case is `opCommute_eigen_one_zero` below, and it is three lines from `four_lin2_raw`.
+The Faraut–Korányi simultaneous-diagonalisation fact — *an element scalar on `range q` and an
+element of `J₂(q)` operator-commute* — is the load-bearing hypothesis in the coalescence
+arguments that run over a Jordan frame. Its single-idempotent case is
+`opCommute_eigen_one_zero` below, and it is three lines from `four_lin2_raw`.
 
-★ **That is a case, not the field.** The field quantifies over a rank-two `q = pᵢ + pⱼ`
-drawn from a Jordan *frame*, and this file has no frame. No manifest row moves on this file,
-and none is claimed to.
-
-★★ **Status of that gap, updated 2026-08-13 (ARC-9 blocks 9.6/9.7/9.14/9.16).** This
-paragraph used to end *"…needs these rules plus the commutation of the projections of
-distinct frame idempotents. Not built."* Both named ingredients are now built:
-`EJA/Frame.lean` has orthogonal idempotent families and puts the field in the interface's own
-shape (`opCommute_scalarOn_frame`), and `EJA/Block.lean` has the projection commutation
-(`peirceOne_comm_peirceOne` and siblings) as well as the exact characterisation of the
-rank-two block. What is **still** not built is the assembled frame-level statement
-`J = ⊕_{i ≤ j} J_{ij}` as a single theorem, and the bridge from this typeclass layer to
-`ComparisonSetup`'s bilinear-map interface (block 9.15).
+★ **That is a case, not the frame-level statement.** The frame-level version quantifies over a
+rank-two `q = pᵢ + pⱼ` drawn from a Jordan frame, and this file has no frame.
+`EuclideanJordan/Frame.lean` puts it in frame shape (`opCommute_scalarOn_frame`) once
+orthogonal idempotent families are available, and `EuclideanJordan/Block.lean` supplies the
+projection commutation (`peirceOne_comm_peirceOne` and siblings) and the exact
+characterisation of the rank-two block.
 
 ## References
 
@@ -185,9 +171,7 @@ theorem eigen_one_mul_zero {c x y : J} (hc : c * c = c) (hx : c * x = x) (hy : c
     rw [mul_comm x y, mul_comm_of_eigen_zero hc hy x, hx, mul_comm]
   rw [← h2, h1]
 
-/-- **The single-idempotent case of Faraut–Korányi simultaneous diagonalisation** — the
-content that `MasterTheorem/Coalescence.lean` carries as the cited field
-`CoalescenceSetup.simDiag_opCommute`, and that `lem:coalescence` (manifest row 16) rests on.
+/-- **The single-idempotent case of Faraut–Korányi simultaneous diagonalisation.**
 
 An element of `J₁(c)` and an element of `J₀(c)` **operator**-commute: `L_x L_y = L_y L_x`,
 which is strictly more than the product `x ∘ y` vanishing. It falls straight out of the
@@ -241,7 +225,7 @@ theorem eigen_half_mul_half {c x y : J} (hc : c * c = c) (hx : c * x = (2 : ℝ)
   abel
 
 /-- The `1/2`-component of a product of two `1/2`-elements vanishes — `eigen_half_mul_half`
-read through the projection of `EJA/Peirce.lean`. -/
+read through the projection of `EuclideanJordan/Peirce.lean`. -/
 theorem peirceHalf_mul_half_eq_zero {c x y : J} (hc : c * c = c)
     (hx : c * x = (2 : ℝ)⁻¹ • x) (hy : c * y = (2 : ℝ)⁻¹ • y) :
     peirceHalf c (x * y) = 0 := by

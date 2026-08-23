@@ -13,7 +13,7 @@ set_option linter.style.longLine false
 
 **ARC-9 block 9.11, 2026-08-12.**
 
-This is Albert's theorem in the form it is usually *stated* — `EJA/PowerAssoc.lean` proves the
+This is Albert's theorem in the form it is usually *stated* — `EuclideanJordan/PowerAssoc.lean` proves the
 form it is usually *proved* in, the power law `x^{m+1} ∘ x^{n+1} = x^{m+n+2}`. The two are not
 the same statement: the power law is about products of powers, and this is about products of
 arbitrary `ℝ`-combinations of powers.
@@ -31,12 +31,12 @@ longer than its content.
 
 The route to **(E1)**, the Jordan spectral theorem, runs through `ℝ[x]`: one shows it is a
 finite-dimensional associative commutative real algebra, that formal reality makes it reduced
-(`EJA/FormallyReal.lean`), and hence that it is `ℝ^k` — which produces the orthogonal
-idempotents that `EJA/Frame.lean` then consumes. **`jspan_assoc` is the first of those four
+(`EuclideanJordan/FormallyReal.lean`), and hence that it is `ℝ^k` — which produces the orthogonal
+idempotents that `EuclideanJordan/Frame.lean` then consumes. **`jspan_assoc` is the first of those four
 steps.** The remaining three — finite-dimensionality of `jspan x`, reducedness in the form the
 classification wants, and the classification itself — are not built.
 
-★★★ **(E1) IS PROVED (2026-08-22, `EJA/Spectral.lean`), AND THE ROUTE ABOVE IS NOT THE ONE IT
+★★★ **(E1) IS PROVED (2026-08-22, `EuclideanJordan/Spectral.lean`), AND THE ROUTE ABOVE IS NOT THE ONE IT
 TOOK.** The paragraph is left as written because the mis-shaping is the record. `jspan x` is
 never made a ring, never reduced, never classified; the proof evaluates polynomials into the
 *ambient* `J` by a linear map and does its ideal theory in `ℝ[X]`. What this file actually

@@ -38,9 +38,9 @@ at least one factor of `x`. Its whole content is one identity,
 
   `jeval_mul : jeval x p * jeval x q = jeval x (X * p * q)`,
 
-which is `EJA/PowerAssoc.lean`'s `jpow_mul_jpow` transported along bilinearity. Everything
+which is `EuclideanJordan/PowerAssoc.lean`'s `jpow_mul_jpow` transported along bilinearity. Everything
 downstream is ideal theory in `ℝ[X]`, where Mathlib already has what is needed, and the
-values live in the ambient `J`, where `EJA/FormallyReal.lean` already applies.
+values live in the ambient `J`, where `EuclideanJordan/FormallyReal.lean` already applies.
 
 The steps, each a named declaration below:
 
@@ -55,7 +55,7 @@ The steps, each a named declaration below:
 
 ★ **Step 2 is where formal reality enters the polynomial algebra**, through the identity
 `jpow (jeval x f) n = jeval x (Xⁿ f^{n+1})` (`jpow_jeval`): a Jordan power of a value of
-`jeval` is again a value of `jeval`, so `EJA/FormallyReal.lean`'s no-nilpotents theorem —
+`jeval` is again a value of `jeval`, so `EuclideanJordan/FormallyReal.lean`'s no-nilpotents theorem —
 which is stated about *ambient* elements of `J` — applies with no repackaging. This is why
 no `IsReduced` instance on a ring structure over `jspan x` is needed anywhere.
 
@@ -75,7 +75,7 @@ because of step 3. Multiplicities never enter, and neither does `Mathlib`'s `rad
   stated over `ComparisonSetup`, whose product is a *bundled bilinear map*
   `jordan : J →ₗ[ℝ] J →ₗ[ℝ] J`. **This file does not discharge that gate**, and no manifest
   row moves on it. The remaining distance is the impedance mismatch recorded in
-  `EJA/Frame.lean` — `EJA/Bridge.lean`'s `ringOfBilinear` is the intended crossing and is
+  `EuclideanJordan/Frame.lean` — `EuclideanJordan/Bridge.lean`'s `ringOfBilinear` is the intended crossing and is
   not exercised here.
 * `spectral_resolution` is unit-free and its idempotents therefore sum to the *support* of
   `x`, not to a unit. `spectral_resolution_complete` adds completeness by appending `e − s`
@@ -569,7 +569,7 @@ theorem isFormallyReal_of_fin [Module ℝ J] (m : J →ₗ[ℝ] J →ₗ[ℝ] J)
 bilinear map, the Jordan identity and formal reality as hypotheses in that vocabulary, and the
 conclusion stated without mentioning any ring instance.
 
-★ This is the crossing `EJA/Bridge.lean` was built for, and it works here for the reason that file
+★ This is the crossing `EuclideanJordan/Bridge.lean` was built for, and it works here for the reason that file
 gives: the *statement* is expressible with `m` alone, so no ring instance has to exist before it
 elaborates. Only the proof needs one, and `ringOfBilinear` supplies it on the ambient additive
 group.

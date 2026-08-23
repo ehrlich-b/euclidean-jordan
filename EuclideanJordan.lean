@@ -3,13 +3,6 @@ Copyright (c) 2026 Bryan Ehrlich. All rights reserved.
 Released under Apache 2.0 license.
 Authors: Bryan Ehrlich
 -/
-
-/-!
-# Euclidean Jordan algebras in Lean 4
-
-Root import for the library. See `README.md` for the headline results.
--/
-
 import EuclideanJordan.Block
 import EuclideanJordan.Bridge
 import EuclideanJordan.Class
@@ -53,3 +46,9 @@ import EuclideanJordan.Vendor.Misc
 import EuclideanJordan.Vendor.Tactic.Commutes
 import EuclideanJordan.Vendor.Tactic.Commutes.Attribute
 import EuclideanJordan.Witness
+
+/-!
+# Euclidean Jordan algebras in Lean 4
+
+Root import for the library. See `README.md` for the headline results.
+-/

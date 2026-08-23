@@ -19,13 +19,13 @@ as a family `frameBlock F : Sym2 (Fin n) → Submodule ℝ J` (`Sym2` because `V
 and proves `frameBlock_isInternal : DirectSum.IsInternal (frameBlock F)` — independence
 (`frameBlock_iSupIndep`) plus spanning (`frameBlock_iSup_eq_top`).
 
-`frameBlockRaw_self` records that the diagonal block really is `EJA/PeirceSubalgebra.lean`'s
+`frameBlockRaw_self` records that the diagonal block really is `EuclideanJordan/PeirceSubalgebra.lean`'s
 `peirceOneSub`, so the two definitions of `J₂(p i)` in the tree do not drift apart.
 
 ## ★ The reprice held in direction and was wrong about the mechanism
 
 The build plan and the task brief both priced this module as risk #2, with the diagnosis: the
-eigenvalue combinatorics is *already done* in `EJA/Pattern.lean`, what is missing is (a)
+eigenvalue combinatorics is *already done* in `EuclideanJordan/Pattern.lean`, what is missing is (a)
 simultaneous diagonalisation / spanning and (b) the `DirectSum.IsInternal` packaging, and the
 mechanism for (a) is to expand
 
@@ -36,8 +36,8 @@ being that "expand a `Finset.prod` of sums of commuting idempotent projections o
 and package it as `DirectSum.IsInternal`" is the archetypal Lean chore.
 
 (a) and (b) were indeed the missing parts.  **The mechanism was not used, and neither was
-`EJA/Pattern.lean`.**  `Pattern` is in scope here — it arrives through
-`EJA/Class.lean`'s import — and no declaration in this file mentions `sum_eigen_eq_one`,
+`EuclideanJordan/Pattern.lean`.**  `Pattern` is in scope here — it arrives through
+`EuclideanJordan/Class.lean`'s import — and no declaration in this file mentions `sum_eigen_eq_one`,
 `eigen_pattern_mem` or `eigen_pattern_card_le_two`.  There is no `Finset.prod` of projections
 below, and no sum over `Fin n → Fin 3`; neither string occurs in this file outside this
 docstring.
@@ -69,22 +69,22 @@ restated at the weaker hypothesis — they have not.)  Primitivity is what will 
 to `ℝ ∙ pᵢ`: that is the next module's `dim V_{ii} = 1`, and it is not proved here.
 
 ★ **`rank J = n` is still not available** and nothing here is a step towards it; the frame is
-carried as data.  See `EJA/Rank.lean`'s module docstring.  Do not read
+carried as data.  See `EuclideanJordan/Rank.lean`'s module docstring.  Do not read
 `frameBlock_isInternal` as a statement about the rank.
 
-★ That guard got easier to trip once `EJA/HermitianCarrier.lean` named a frame.
+★ That guard got easier to trip once `EuclideanJordan/HermitianCarrier.lean` named a frame.
 `diagJordanFrame : JordanFrame (HermitianMat n ℂ) (Fintype.card n)` puts a frame of cardinality
 `Fintype.card n` on `H_n(ℂ)`, which reads like "`rank (H_n(ℂ)) = Fintype.card n`".  It is not:
-`EJA/Rank.lean` supplies `JordanFrame.card_le_rank`, an inequality in one direction only, and
+`EuclideanJordan/Rank.lean` supplies `JordanFrame.card_le_rank`, an inequality in one direction only, and
 `rank` is a supremum over *every* orthogonal family of nonzero idempotents.  A named frame of
 cardinality `k` is a lower bound on the rank and nothing more.
 
 ★ **The carrier arrived after this file — this paragraph used to say the opposite.**  As
 written on 2026-08-23 it recorded that the only `EuclideanJordanAlgebra` instances in the tree
-were `EJA/PeirceSubalgebra.lean`'s two, both *conditional* on an ambient
+were `EuclideanJordan/PeirceSubalgebra.lean`'s two, both *conditional* on an ambient
 `[EuclideanJordanAlgebra J]`, so that nothing exhibited a base model and the results below
 applied to no concrete algebra.  That was true when written and is **false now**:
-`EJA/HermitianCarrier.lean`'s `instEuclideanJordanAlgebraHermitianMat` makes
+`EuclideanJordan/HermitianCarrier.lean`'s `instEuclideanJordanAlgebraHermitianMat` makes
 `HermitianMat n 𝕜` an instance for every `RCLike 𝕜`, and its `hermitian_exists_jordanFrame`
 and `hermitian_frameBlock_isInternal` (both under `[Nonempty n]`, which is what `1 ≠ 0` needs)
 are `exists_jordanFrame` and `frameBlock_isInternal` read on that carrier.  So the theorems
@@ -159,7 +159,7 @@ theorem mem_frameBlockRaw_off {F : JordanFrame J n} {i j : Fin n} (hij : i ≠ j
     x ∈ frameBlockRaw F i j ↔ F.p i * x = (2 : ℝ)⁻¹ • x ∧ F.p j * x = (2 : ℝ)⁻¹ • x := by
   simp [frameBlockRaw, blockCoef, hij]
 
-/-- The diagonal block is `EJA/PeirceSubalgebra.lean`'s `J₂(p i)` on the nose. -/
+/-- The diagonal block is `EuclideanJordan/PeirceSubalgebra.lean`'s `J₂(p i)` on the nose. -/
 theorem frameBlockRaw_self (F : JordanFrame J n) (i : Fin n) :
     frameBlockRaw F i i = peirceOneSub (F.orthIdem.idem i) :=
   Submodule.ext fun _ => mem_frameBlockRaw_diag
@@ -196,8 +196,8 @@ theorem frameBlockRaw_mul_eq_zero (F : JordanFrame J n) {i j k : Fin n} (hki : k
 /-! ## How the frame's Peirce projections compose
 
 The eight ways two of the projections `peirceOne (p i)`, `peirceHalf (p i)` can be applied in
-succession.  Every one is `EJA/Block.lean`'s commutation plus a single-idempotent rule from
-`EJA/Peirce.lean`. -/
+succession.  Every one is `EuclideanJordan/Block.lean`'s commutation plus a single-idempotent rule from
+`EuclideanJordan/Peirce.lean`. -/
 
 section Compose
 

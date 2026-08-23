@@ -10,25 +10,18 @@ set_option linter.style.longLine false
 /-!
 # Albert's theorem: power associativity
 
-**ARC-9 block 9.9, 2026-08-12.**
-
 **`jpow_mul_jpow`: `x^{m+1} ∘ x^{n+1} = x^{m+n+2}` in any real commutative Jordan algebra.**
 Unconditional; closure is Lean's three core axioms.
 
-This is the gateway to **(E1)**, the Jordan spectral theorem: the spectral resolution of `x`
-lives in the subalgebra `ℝ[x]`, and that argument cannot begin until `ℝ[x]` is associative.
-Per `lean-formalization-landscape` we are aware of no formalization of it in any proof assistant,
-though we have not searched them systematically, and Mathlib has
-nothing between `IsCommJordan` and this.
-
-★★ **This file refutes `WallCertificates/eja-power-assoc.lean`, written three hours earlier
-in the same arc.** See that file's REFUTED header, and `LEDGER.md` ARC-9 block 9.9, for what
-the mispricing was and why it is the arc's most useful finding.
+This is the gateway to the Jordan spectral theorem: the spectral resolution of `x` lives in
+the subalgebra `ℝ[x]`, and that argument cannot begin until `ℝ[x]` is associative. We are aware
+of no formalization of Albert's theorem in any proof assistant, though we have not searched
+them systematically, and Mathlib has nothing between `IsCommJordan` and this.
 
 ## The proof
 
 Write `cm x i j w` for the commutator `[L_{x^{i+1}}, L_{x^{j+1}}]` applied to `w`. The whole
-theorem is `cm x i j w = 0`, since `EJA/Power.lean`'s `jpow_mul_jpow_of_commuteAt` already
+theorem is `cm x i j w = 0`, since `EuclideanJordan/Power.lean`'s `jpow_mul_jpow_of_commuteAt` already
 turns commutation into the product law.
 
 The engine is `cm_cyclic`: for `i + j = N` (and given the product law at level `N`), the
@@ -49,11 +42,6 @@ that means `d 0 = 0`, so the whole antidiagonal vanishes and the induction advan
 **every** positive integer invertible — it would fail in characteristic `p` for any `p ≤ N+3`
 — whereas the Peirce layer needs only `2`. So `Module ℝ J` is load-bearing everywhere in this
 development, and unboundedly so here.
-★ The first draft of this note said "Not `2` — the factor-of-2 divisions in `EJA/Peirce.lean`
-are carried explicitly and cost nothing", which conflated two things. The *linearised
-identities* carry their factors and are torsion-free; `peirce_poly` then **divides** by `2` and
-is not. Corrected 2026-08-12 by reading `Peirce.lean`'s `omit` lines rather than its prose.
-
 ## Relation to Mathlib
 
 The Mathlib-facing shape is `instance : PNatPowAssoc J` — the class

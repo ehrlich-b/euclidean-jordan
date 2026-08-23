@@ -10,7 +10,7 @@ set_option linter.style.longLine false
 /-!
 # Connections between frame blocks
 
-`EJA/FramePeirceMul.lean` gives the multiplication table of a Jordan frame's blocks.  This file
+`EuclideanJordan/FramePeirceMul.lean` gives the multiplication table of a Jordan frame's blocks.  This file
 proves the two identities that turn that table into an *algebra*, and they are the engine of
 Jacobson coordinatization.
 
@@ -23,7 +23,7 @@ Jacobson coordinatization.
 `sq_eq_inner_smul`).
 
 ★ **The proof is power associativity, not the trace form.**  Computing `x⁴` as `x² ∘ x²` and as
-`x ∘ (x ∘ x²)` — the same element, by `EJA/PowerAssoc.lean`'s `jpow_mul_jpow` — gives
+`x ∘ (x ∘ x²)` — the same element, by `EuclideanJordan/PowerAssoc.lean`'s `jpow_mul_jpow` — gives
 `a² = a(a+b)/2` and `b² = b(a+b)/2` after pairing against `pᵢ` and `pⱼ`.  Adding those,
 `a² + b² = (a+b)²/2 = 2ab`, so `(a - b)² = 0`.  The inner product enters only to *read off*
 those two scalar equations from an equation between elements; the identity `a = b` itself is
@@ -104,7 +104,7 @@ theorem lin_jordan (a b c w : J) :
 /-! ## The frame in the inner product -/
 
 /-- Distinct frame members are orthogonal in the inner product, not merely in the algebra:
-`⟪pᵢ, pⱼ⟫ = ⟪pᵢ ∘ pⱼ, 1⟫ = 0` by `EJA/Class.lean`'s `inner_mul_one`. -/
+`⟪pᵢ, pⱼ⟫ = ⟪pᵢ ∘ pⱼ, 1⟫ = 0` by `EuclideanJordan/Class.lean`'s `inner_mul_one`. -/
 theorem inner_p_p_of_ne (F : JordanFrame J n) {i j : Fin n} (hij : i ≠ j) :
     (inner ℝ (F.p i) (F.p j) : ℝ) = 0 := by
   rw [← inner_mul_one (F.p i) (F.p j), F.orthIdem.orth i j hij, inner_zero_left]
@@ -123,7 +123,7 @@ theorem inner_sq_p_of_mem (F : JordanFrame J n) {i j : Fin n} (hij : i ≠ j) {x
 
 /-! ## The square of an off-diagonal element
 
-★ `EJA/FramePeirceMul.lean`'s `frameBlockRaw_mul_self_eq` gives `x ∘ x = a • pᵢ + b • pⱼ`.
+★ `EuclideanJordan/FramePeirceMul.lean`'s `frameBlockRaw_mul_self_eq` gives `x ∘ x = a • pᵢ + b • pⱼ`.
 This section proves `a = b`, so that the square is a multiple of the *idempotent* `pᵢ + pⱼ`
 and the coefficient is a quadratic form.  The argument is power associativity, not the trace
 form: `x⁴` computed as `x² ∘ x²` and as `x ∘ (x ∘ x²)` gives `a² = a(a+b)/2` and
@@ -134,7 +134,7 @@ section Square
 variable [FiniteDimensional ℝ J]
 
 omit [FiniteDimensional ℝ J] in
-/-- `x⁴ = x² ∘ x²` and `x⁴ = x ∘ (x ∘ x²)` agree — `EJA/PowerAssoc.lean`'s `jpow_mul_jpow` at
+/-- `x⁴ = x² ∘ x²` and `x⁴ = x ∘ (x ∘ x²)` agree — `EuclideanJordan/PowerAssoc.lean`'s `jpow_mul_jpow` at
 `(1, 1)`, unfolded. -/
 theorem sq_mul_sq_eq (x : J) : (x * x) * (x * x) = x * (x * (x * x)) := by
   have h := jpow_mul_jpow x 1 1

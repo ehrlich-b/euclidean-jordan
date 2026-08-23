@@ -39,7 +39,7 @@ supplies "reduced"; the rest is not built.
 ★★ **CLOSED THE SAME DAY, and the paragraph that stood here is worth keeping in outline.** It
 read: *"No non-vacuity witness is supplied for `IsFormallyReal` … every theorem in this file is
 conditional on a hypothesis with no carrier in this tree."* True when written, false within the
-hour: `EJA/Witness.lean` now carries `instIsFormallyReal : IsFormallyReal (HermitianMat d 𝕜)`,
+hour: `EuclideanJordan/Witness.lean` now carries `instIsFormallyReal : IsFormallyReal (HermitianMat d 𝕜)`,
 so both theorems below are live on the paper's own carrier
 (`hermitian_eq_zero_of_jpow_eq_zero`).
 

@@ -15,7 +15,7 @@ set_option linter.style.longLine false
 
 **ARC-9 block 9.5, 2026-08-12.**
 
-`EJA/Peirce.lean` and `EJA/PeirceMul.lean` are stated over an abstract real commutative
+`EuclideanJordan/Peirce.lean` and `EuclideanJordan/PeirceMul.lean` are stated over an abstract real commutative
 Jordan algebra and are *conditional* throughout: every theorem assumes `c ∘ c = c`, and the
 sharper ones assume an element with `c ∘ y = ½ y`. Conditional theorems are worth exactly
 as much as their hypotheses are satisfiable, and **this project has already shipped an
@@ -38,18 +38,18 @@ they are interchangeable for a commutative product, and `IsScalarTower` is the o
 carrier supplies.
 
 **2. The `1/2`-eigenspace is not zero.** This is the part that could have gone wrong
-silently. Every rule in `EJA/PeirceMul.lean` mentioning `J_{1/2}` would be *vacuously true*
+silently. Every rule in `EuclideanJordan/PeirceMul.lean` mentioning `J_{1/2}` would be *vacuously true*
 on a carrier where the half-space is trivial — and the half-space **is** trivial for the two
 idempotents one reaches for first, `0` and `1`. So a witness is exhibited: `cWit` is the
 rank-one projection `diag(1,0)`, `xWit` is the off-diagonal `[[0,1],[1,0]]`, and
 `cWit_mul_xWit` proves `cWit ∘ xWit = ½ · xWit` with `xWit ≠ 0`.
 
-**3. `HermitianMat` is formally real** (§4 below), so `EJA/FormallyReal.lean`'s no-nilpotents
+**3. `HermitianMat` is formally real** (§4 below), so `EuclideanJordan/FormallyReal.lean`'s no-nilpotents
 theorem is live rather than conditional on an uninhabited hypothesis.
 
 **4. The diagonal matrix units are a complete Jordan frame** (§5 below), witnessing
 `IsOrthIdemFamily` — which had **no** carrier in the tree until then, leaving every theorem of
-`EJA/Frame.lean` and `EJA/Block.lean` conditional on a structure nothing was known to satisfy.
+`EuclideanJordan/Frame.lean` and `EuclideanJordan/Block.lean` conditional on a structure nothing was known to satisfy.
 
 ★ **Scope.** This is non-vacuity, not coverage: it shows the Peirce hypotheses have a model
 with all three components nonzero. It does **not** connect the EJA layer to any manifest
@@ -101,7 +101,7 @@ theorem cWit_idem : cWit * cWit = cWit := by
   fin_cases i <;> fin_cases j <;> simp <;> norm_num
 
 /-- **The half-space is inhabited by a nonzero element**, so every `J_{1/2}` rule in
-`EJA/PeirceMul.lean` has content on this carrier. -/
+`EuclideanJordan/PeirceMul.lean` has content on this carrier. -/
 theorem cWit_mul_xWit : cWit * xWit = (2 : ℝ)⁻¹ • xWit := by
   apply HermitianMat.ext
   rw [mul_eq_symmMul, HermitianMat.symmMul_toMat, cWit_mat, xWit_mat]
@@ -144,7 +144,7 @@ theorem witness_half_attained : ∃ y : H2, y ≠ 0 ∧ cWit * y = (2 : ℝ)⁻�
 
 /-! ### 4. Formal reality on the paper's carrier
 
-★★★ **This section closes the exposure `EJA/FormallyReal.lean` declares in its own docstring**:
+★★★ **This section closes the exposure `EuclideanJordan/FormallyReal.lean` declares in its own docstring**:
 that `IsFormallyReal` had no carrier in this tree, so every theorem depending on it was
 conditional on an uninhabited hypothesis — the ARC-6 failure mode again.
 
@@ -206,13 +206,13 @@ end FormallyReal
 /-! ### 5. A Jordan frame on the paper's carrier
 
 ★★ **This closes the last vacuity exposure in the EJA layer.** `IsOrthIdemFamily`
-(`EJA/Frame.lean`) had **no witness** in the tree, so every theorem of `EJA/Frame.lean` and
-`EJA/Block.lean` was conditional on a structure nothing was known to satisfy — the same
+(`EuclideanJordan/Frame.lean`) had **no witness** in the tree, so every theorem of `EuclideanJordan/Frame.lean` and
+`EuclideanJordan/Block.lean` was conditional on a structure nothing was known to satisfy — the same
 exposure that section 4 closed for `IsFormallyReal`, and the same one ARC-6 shipped and had
 to repair. The diagonal matrix units supply it.
 
 ★ Completeness (`∑ i, p i = 1`) is proved here even though **no theorem in the abstract layer
-assumes it** — deliberately, per `EJA/Frame.lean`'s docstring, since completeness is what the
+assumes it** — deliberately, per `EuclideanJordan/Frame.lean`'s docstring, since completeness is what the
 spectral theorem produces rather than what the Peirce theory needs. Having it on the carrier
 shows the abstract results are not being kept general by weakening past what the intended
 model satisfies. -/
