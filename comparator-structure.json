@@ -1,0 +1,17 @@
+{
+  "challenge_module": "StructureChallenge",
+  "solution_module": "StructureSolution",
+  "theorem_names": [
+    "JordanTraceForm.traceForm_comm",
+    "JordanTraceForm.traceForm_assoc",
+    "JordanTraceForm.traceForm_self_nonneg",
+    "JordanTraceForm.traceForm_self_eq_zero_iff",
+    "JordanFramePeirce.frameBlock_isInternal",
+    "JordanFramePeirce.finrank_frameBlock_diag"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

@@ -40,3 +40,9 @@ name = "FramePeirceChallenge"
 
 [[lean_lib]]
 name = "FramePeirceSolution"
+
+[[lean_lib]]
+name = "StructureChallenge"
+
+[[lean_lib]]
+name = "StructureSolution"
