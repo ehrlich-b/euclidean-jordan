@@ -1,6 +1,15 @@
 {
   "challenge_module": "TraceFormChallenge",
   "solution_module": "TraceFormSolution",
-  "theorem_names": [],
-  "permitted_axioms": ["propext", "Quot.sound", "Classical.choice"]
+  "theorem_names": [
+    "JordanTraceForm.traceForm_comm",
+    "JordanTraceForm.traceForm_assoc",
+    "JordanTraceForm.traceForm_self_nonneg",
+    "JordanTraceForm.traceForm_self_eq_zero_iff"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
 }

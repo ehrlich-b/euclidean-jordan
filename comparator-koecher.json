@@ -1,6 +1,12 @@
 {
   "challenge_module": "KoecherChallenge",
   "solution_module": "KoecherSolution",
-  "theorem_names": [],
-  "permitted_axioms": ["propext", "Quot.sound", "Classical.choice"]
+  "theorem_names": [
+    "KoecherAlfsenShultz.orderIso_preservesJordan"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
 }

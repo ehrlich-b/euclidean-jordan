@@ -1,6 +1,13 @@
 {
   "challenge_module": "FramePeirceChallenge",
   "solution_module": "FramePeirceSolution",
-  "theorem_names": [],
-  "permitted_axioms": ["propext", "Quot.sound", "Classical.choice"]
+  "theorem_names": [
+    "JordanFramePeirce.frameBlock_isInternal",
+    "JordanFramePeirce.finrank_frameBlock_diag"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
 }
