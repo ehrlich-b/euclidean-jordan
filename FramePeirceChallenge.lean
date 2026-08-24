@@ -13,116 +13,34 @@ import Mathlib.LinearAlgebra.Dimension.Finrank
 set_option linter.style.longLine false
 
 /-!
-# The Peirce decomposition of a Euclidean Jordan algebra relative to a Jordan frame
+# The frame Peirce decomposition
 
-A **Euclidean Jordan algebra** is a real inner-product space `J` carrying a commutative bilinear
-product `∘` with unit `1`, satisfying the Jordan identity `x ∘ (x² ∘ y) = x² ∘ (x ∘ y)` and the
-associativity of the inner product `⟪x ∘ y, z⟫ = ⟪y, x ∘ z⟫` (Faraut–Korányi, *Analysis on
-Symmetric Cones*, Definition III.1.1).  `EuclideanJordanAlgebra` below is exactly that, written
-as a class.
+A **Jordan frame** is a complete family of pairwise-orthogonal primitive idempotents
+`c₁, …, c_n` summing to the unit. Relative to it, `J` decomposes into the joint eigenspaces
 
-An idempotent `c` (`c ∘ c = c`) is **primitive** when it is nonzero and cannot be split: the only
-idempotents `d` of the Peirce subalgebra `J₂(c) = {x | c ∘ x = x}` are `0` and `c`.  A **Jordan
-frame** is a family `p₁, …, pₙ` of pairwise-orthogonal (`pᵢ ∘ pⱼ = 0` for `i ≠ j`) primitive
-idempotents that is complete (`∑ᵢ pᵢ = 1`).
+  `V_{ij} = { x | c_k * x = δ-weighted x }`,  `i ≤ j`,
 
-Left multiplication `L_c : x ↦ c ∘ x` by an idempotent is diagonalisable with eigenvalues `1`,
-`½` and `0`; that is the Peirce decomposition at a single idempotent.  For a Jordan frame the
-operators `L_{p₁}, …, L_{pₙ}` are simultaneously diagonalisable, and the surviving joint
-eigenspaces — the **blocks** — are indexed by *unordered pairs* of indices:
+and the two theorems registered here say that decomposition is an **internal direct sum**
+(`frameBlock_isInternal`) and that the diagonal blocks are lines, `dim V_{ii} = 1`
+(`finrank_frameBlock_diag`) — the Faraut–Korányi table entry. Classical reference:
+Faraut–Korányi, *Analysis on Symmetric Cones*, Theorem IV.2.1.
 
-* `V_{ii} := {x | pᵢ ∘ x = x}`, the `1`-eigenspace of `L_{pᵢ}`;
-* `V_{ij} := {x | pᵢ ∘ x = ½ • x ∧ pⱼ ∘ x = ½ • x}` for `i ≠ j`, the joint `½`-eigenspace of
-  `L_{pᵢ}` and `L_{pⱼ}`.
+★ **The frame is carried as data, not produced.** Frame conjugacy is deliberately sidestepped,
+so nothing here is a claim about the rank of `J`, and no coordinatization is attempted.
+★ **Primitivity is a formal hypothesis** of `frameBlock_isInternal`, not something derived.
 
-This file states the two theorems that turn that list of subspaces into a decomposition of `J`:
-
-1. **`frameBlock_isInternal`** — the blocks are an internal direct sum, `J = ⨁_{i ≤ j} V_{ij}`.
-   Equivalently: they are independent and they span.
-2. **`finrank_frameBlock_diag`** — each diagonal block is a line, `dim_ℝ V_{ii} = 1`.  (It is in
-   fact `ℝ ∙ pᵢ`, but the dimension is the form the coordinatization consumes.)
-
-Together these are Faraut–Korányi Theorem IV.2.1.  They are the starting point of the
-Jordan–von Neumann–Wigner classification: once `J = ⨁_{i ≤ j} V_{ij}` with one-dimensional
-diagonal, the off-diagonal blocks `V_{ij}` all carry a common composition algebra structure and
-`J` is recognised as a matrix algebra `H_n(K)`.  The multiplication table of the blocks
-(`V_{ij} ∘ V_{jk} ⊆ V_{ik}`, `V_{ij} ∘ V_{kl} = 0` for disjoint index pairs, and so on) is the
-next step and is *not* stated here.
-
-## Why the blocks are indexed by `Sym2 (Fin n)`
-
-`V_{ij}` and `V_{ji}` are literally the same subspace — the defining conditions are a conjunction
-that is symmetric in `i` and `j`, and the eigenvalue `blockCoef i j` is symmetric too.  So the
-honest index set for the family is the type of *unordered* pairs `Sym2 (Fin n)`, and the direct
-sum runs over it with no double counting.  That is what "`⨁_{i ≤ j}`" means in the informal
-statement, and using `Sym2` rather than `{q : Fin n × Fin n // q.1 ≤ q.2}` avoids having to
-choose a representative.  `frameBlockRaw` is the ordered-pair family, `frameBlockRaw_comm` is its
-symmetry, and `frameBlock` is the descent of the former along the latter; `frameBlock_mk`
-(`frameBlock F s(i, j) = frameBlockRaw F i j`, by `rfl`) is the bridge a reader should use to see
-what the statement says at a concrete pair of indices.
-
-`DirectSum.IsInternal (frameBlock F)` is Mathlib's predicate saying that the canonical map
-`⨁_{s : Sym2 (Fin n)} V_s → J` is bijective — that is, independence *and* spanning, which is the
-full strength of the decomposition and not merely the spanning half.
-
-## What is and is not assumed
-
-Assumed for both theorems: `J` is a real inner-product space (`NormedAddCommGroup` plus
-`InnerProductSpace ℝ`) carrying `EuclideanJordanAlgebra`, and `F : JordanFrame J n` is a Jordan
-frame of some cardinality `n`, carried as **data**.
-
-★ **Finite-dimensionality is assumed only for the second theorem.**  `frameBlock_isInternal`
-holds with no dimension hypothesis at all; `finrank_frameBlock_diag` takes
-`[FiniteDimensional ℝ J]`, because the proof that a primitive idempotent's Peirce subalgebra is a
-line runs the spectral theorem inside that subalgebra, and the spectral theorem is false without
-the dimension hypothesis (`ℝ[X]` satisfies every other hypothesis with no nonconstant
-resolution).
-
-★ **The inner product is an arbitrary associative one, not the trace form.**  Faraut–Korányi fix
-`⟪x, y⟫ = tr(x ∘ y)`; the class below asks only that *some* positive-definite associative inner
-product exist.  That is the weaker hypothesis, so the theorems below are the stronger statements.
-Positive-definiteness is not stated as a field: it is already part of `InnerProductSpace ℝ J`.
-Formal reality is not a hypothesis either — it follows from the associativity of the inner
-product, by pairing a vanishing sum of squares against `1`.
-
-★ **Primitivity is a formal hypothesis of both theorems; only the second one spends it.**
-`JordanFrame` carries primitivity, so `frameBlock_isInternal` assumes it formally even though its
-proof never uses it.  The stronger statement — that the blocks of a merely orthogonal complete
-idempotent family already decompose `J` — is **not formalized here**.  It is
-`dim V_{ii} = 1` that cashes primitivity out, and that is why the two theorems are stated
-together: the decomposition is useless for classification without the one-dimensionality.
-
-★ **No claim is made about the rank of `J`.**  A frame is carried as data of a given cardinality
-`n`; that `n` equals the rank of `J`, or that all frames have the same cardinality
-(Faraut–Korányi IV.2.5, conjugacy of frames), is neither assumed nor concluded here.  Do not read
-`frameBlock_isInternal` as a statement about `rank J`.
-
-Not assumed: no associativity or power-associativity as a hypothesis, no simplicity, no
-classification, no identification of `J` with a matrix algebra, no ordered-space structure, no
-continuity beyond what the norm gives for free, and no `n ≥ 3`.
-
-## The vocabulary used here
-
-Everything the two statements mention is defined below from Mathlib alone: the class
-`EuclideanJordanAlgebra`, the predicates `IsOrthIdemFamily` and `IsPrimitive`, the structure
-`JordanFrame`, the eigenspace `eigSub`, the eigenvalue `blockCoef`, and the block families
-`frameBlockRaw` and `frameBlock`.  Nothing else is imported beyond core Mathlib.
+★ **Full scope notes — every hypothesis, what is deliberately absent, and what the statement
+does NOT claim — are in `README.md` under "Frame Peirce entry".** They live there rather than
+inline so this module stays small.
 -/
 
 noncomputable section
 
 namespace JordanFramePeirce
 
-/-- A **Euclidean Jordan algebra**: a real inner-product space carrying a commutative bilinear
-product with unit, satisfying the Jordan identity and the associativity of the inner product.
-
-This is Faraut–Korányi's definition (FK III.1.1) with two deliberate weakenings, both of which
-make the theorems below *stronger*: finite-dimensionality is not a field (it is carried as a
-separate `[FiniteDimensional ℝ J]` argument exactly where it is needed), and the inner product is
-an arbitrary associative one rather than the Jordan trace form.
-
-Distributivity and homogeneity are stated on the left only; commutativity supplies the right-hand
-versions. -/
+/-- A **Euclidean Jordan algebra**: a f.d. real inner-product space whose commutative
+product satisfies the Jordan identity and is associative against the inner product.
+See `README.md`, "Frame Peirce entry". -/
 class EuclideanJordanAlgebra (J : Type*) [NormedAddCommGroup J] [InnerProductSpace ℝ J]
     extends Mul J, One J where
   /-- The Jordan product is commutative. -/
@@ -251,31 +169,12 @@ theorem mem_frameBlock_off {F : JordanFrame J n} {i j : Fin n} (hij : i ≠ j) {
 
 /-! ## The two theorems -/
 
-/-- **The frame Peirce decomposition: `J = ⨁_{i ≤ j} V_{ij}`.**
-
-For a Jordan frame `p₁, …, pₙ` of a Euclidean Jordan algebra `J`, the blocks `V_{ij}` — indexed
-by unordered pairs, so that `V_{ij}` and `V_{ji}` are counted once — form an internal direct sum
-decomposition of `J`: the canonical map `⨁_{s : Sym2 (Fin n)} V_s → J` is bijective.  That is
-independence *and* spanning.
-
-Reference: J. Faraut and A. Korányi, *Analysis on Symmetric Cones*, Oxford 1994, Theorem IV.2.1.
-
-No dimension hypothesis is needed.  Primitivity remains a *formal hypothesis* of this statement —
-it is carried by `JordanFrame` — but the proof does not spend it: see the module docstring. -/
+/-- **The frame Peirce decomposition: `J = ⨁_{i ≤ j} V_{ij}` is an internal direct sum.**
+Primitivity of the frame is a formal hypothesis. See `README.md`, "Frame Peirce entry". -/
 theorem frameBlock_isInternal (F : JordanFrame J n) : DirectSum.IsInternal (frameBlock F) := sorry
 
-/-- **The diagonal blocks are lines: `dim V_{ii} = 1`.**
-
-This is where primitivity of the frame's members is spent, and where finite-dimensionality is
-needed.  `V_{ii}` is the Peirce subalgebra `J₂(pᵢ)`, which is itself a Euclidean Jordan algebra
-with unit `pᵢ`; the spectral theorem inside it writes every element as a real combination of
-idempotents of `J₂(pᵢ)`, and primitivity says each of those is `0` or `pᵢ`.  So
-`V_{ii} = ℝ ∙ pᵢ`, and `pᵢ ≠ 0`.
-
-Reference: J. Faraut and A. Korányi, *Analysis on Symmetric Cones*, Oxford 1994, Theorem IV.2.1.
-
-★ This is a statement about one block of a frame carried as data.  It is *not* a statement about
-`rank J`, and nothing here converts it into one. -/
+/-- **The diagonal blocks are lines: `dim V_{ii} = 1`** — the Faraut–Korányi table entry.
+See `README.md`, "Frame Peirce entry". -/
 theorem finrank_frameBlock_diag [FiniteDimensional ℝ J] (F : JordanFrame J n) (i : Fin n) :
     Module.finrank ℝ ↥(frameBlock F s(i, i)) = 1 := sorry
 

@@ -168,3 +168,236 @@ and accepted every result. Portions were written or repaired by hand.
 Apache-2.0. See [`LICENSE`](LICENSE). Vendored code under
 `EuclideanJordan/Vendor/` retains its original Apache-2.0 headers and
 attribution; see [`EuclideanJordan/Vendor/VENDOR.md`](EuclideanJordan/Vendor/VENDOR.md).
+
+---
+
+## Trace form entry — full scope notes
+
+Moved here from `TraceFormChallenge.lean` so the Challenge module stays small; nothing is
+omitted.
+
+# The Jordan trace form: a Euclidean structure produced, not postulated
+
+A **Euclidean Jordan algebra** is normally *presented* as a finite-dimensional real inner
+product space whose commutative product satisfies the Jordan identity
+`(a * b) * (a * a) = a * (b * (a * a))` and is *associative against the inner product*,
+`⟪x * y, z⟫ = ⟪y, x * z⟫`. That presentation supplies the inner product from outside and then
+demands a compatibility from it. This file states the theorem which makes the supply
+unnecessary: **the multiplication alone produces such a form.**
+
+For `x : J` write `L_x : J →ₗ[ℝ] J` for the multiplication operator `y ↦ x * y` (`mulL` below),
+and set
+
+  `jtr x := tr(L_x)`,   `τ(x, y) := jtr (x * y) = tr(L_{x * y})`.
+
+The four theorems registered here say that `τ` is a bilinear form (that is its *type*), that it
+is symmetric, that it is **associative** — `τ(x * y, z) = τ(y, x * z)` — and that it is
+**positive definite**: `τ(x, x) ≥ 0` always, with equality only at `x = 0`. Substituting `τ` for
+`⟪·, ·⟫` therefore turns any finite-dimensional formally real commutative Jordan algebra into a
+Euclidean Jordan algebra in the presented sense, with no inner product having been assumed
+anywhere. The classical treatments are J. Faraut and A. Koranyi, *Analysis on Symmetric Cones*
+(Oxford, 1994), Chapters II-III, and K. McCrimmon, *A Taste of Jordan Algebras* (Springer, 2004),
+Chapter II.
+
+## Everything the statement mentions, from Mathlib
+
+`IsCommJordan` is Mathlib's Jordan-identity typeclass; `NonUnitalNonAssocCommRing` carries the
+commutative, non-associative, non-unital product; `LinearMap.trace` is Mathlib's trace of an
+endomorphism of a module; `LinearMap.mk₂` is Mathlib's bundler for a bilinear map;
+`Module.Finite ℝ J` is Mathlib's finite generation. The only definitions made here are `mulL`,
+`mulLₗ`, `jtr` and `traceForm`, together with the scalar-commutation lemma they need, and none of
+them mentions a norm, an inner product, an order, an idempotent, a spectrum or a unit.
+
+**Formal reality is an explicit hypothesis, not a class**: `hfr` says that a vanishing sum of
+squares has vanishing summands. It is spelled over `Fin k` exactly as in `SpectralChallenge.lean`.
+
+**On `[IsScalarTower ℝ J J]`.** It says `(r • x) * y = r • (x * y)`; with commutativity it also
+gives `x * (r • y) = r • (x * y)`, which is `mul_smul_comm'` below, so `SMulCommClass ℝ J J` does
+not have to be assumed separately. It is what makes `L_x` an ℝ-linear map, hence what makes
+`tr(L_x)` exist at all — without it there is nothing to take a trace of.
+
+## The hypotheses are not uniform, and are not made uniform
+
+Each theorem is stated at its own generality, and they differ:
+
+* `traceForm_comm` needs only the commutative product and the module structure. **No Jordan
+  identity**: it is `mul_comm` under `jtr`.
+* `traceForm_assoc` adds `IsCommJordan` and nothing else. In particular **finite-dimensionality
+  is not needed**, which is not obvious: `LinearMap.trace` is total (it is `0` on a module with
+  no finite basis) and the cyclicity `tr(fg) = tr(gf)` used in the proof is unconditional. The
+  argument is that the quadrilinear form of the Jordan identity,
+  `L_{(a*c)*y} + L_a L_y L_c + L_c L_y L_a = L_a L_{c*y} + L_c L_{a*y} + L_y L_{a*c}`,
+  has a right-hand side symmetric under permuting `(a, c, y)`, so `tr(L_{(a*c)*y})` is too.
+* `traceForm_self_nonneg` and `traceForm_self_eq_zero_iff` add formal reality **and**
+  `Module.Finite ℝ J`, because they go through the spectral theorem.
+
+Formal reality is not removable, and the countermodel is `ℂ` regarded as a real algebra: it is
+commutative and associative, hence Jordan, and finite-dimensional over `ℝ`, but `i * i + 1 * 1 = 0`
+is a vanishing sum of squares with nonzero summands. There `L_{i * i} = L_{-1} = -id`, so
+`τ(i, i) = -2 < 0` and both positivity statements fail outright.
+
+Finite-dimensionality is not removable from `traceForm_self_eq_zero_iff`, with countermodel
+`ℝ[X]` — commutative, associative, formally real, no finite `ℝ`-basis. `LinearMap.trace` is
+**total**: it is defined to be `0` on a module admitting no finite basis. So `τ` vanishes
+identically on `ℝ[X]` and `τ(X, X) = 0` with `X ≠ 0`. That same degeneracy is why dropping
+`Module.Finite` from `traceForm_self_nonneg` would leave a true statement; it is retained there
+because the proof runs through the spectral theorem, which does need it, and because the two
+positivity theorems are meant to be read as one package.
+
+## What is NOT claimed: `τ` is not normalised
+
+`τ` is **not** shown to be *the* Jordan trace form of Faraut-Koranyi, that is, the one built from
+the sum of the eigenvalues of `x`. It is built from `tr(L_x)`, the trace of the multiplication
+operator on the whole of `J`. Where a unit `e` exists these differ: `L_e = id`, so
+`jtr e = finrank ℝ J`, whereas the normalised trace form would give the **rank** of `J`. (On
+`Sym_3(ℝ)`: `6` against `3`.) That is a remark about the two conventions and is not among the
+theorems below; the carrier here need not even have a unit, so the normalisation cannot be stated
+at this generality. Nothing downstream of these four theorems needs it — a Euclidean Jordan
+algebra structure asks for *an* associative positive definite form, not for a normalised one.
+
+Also not claimed: no uniqueness of such a form, no relation of `τ` to any inner product that `J`
+may already carry, no nondegeneracy statement beyond definiteness on the diagonal, no
+simplicity, no classification, and nothing about the cone of squares.
+
+---
+
+## Frame Peirce entry — full scope notes
+
+Moved here from `FramePeirceChallenge.lean` so the Challenge module stays small; nothing is
+omitted.
+
+# The Peirce decomposition of a Euclidean Jordan algebra relative to a Jordan frame
+
+A **Euclidean Jordan algebra** is a real inner-product space `J` carrying a commutative bilinear
+product `∘` with unit `1`, satisfying the Jordan identity `x ∘ (x² ∘ y) = x² ∘ (x ∘ y)` and the
+associativity of the inner product `⟪x ∘ y, z⟫ = ⟪y, x ∘ z⟫` (Faraut–Korányi, *Analysis on
+Symmetric Cones*, Definition III.1.1).  `EuclideanJordanAlgebra` below is exactly that, written
+as a class.
+
+An idempotent `c` (`c ∘ c = c`) is **primitive** when it is nonzero and cannot be split: the only
+idempotents `d` of the Peirce subalgebra `J₂(c) = {x | c ∘ x = x}` are `0` and `c`.  A **Jordan
+frame** is a family `p₁, …, pₙ` of pairwise-orthogonal (`pᵢ ∘ pⱼ = 0` for `i ≠ j`) primitive
+idempotents that is complete (`∑ᵢ pᵢ = 1`).
+
+Left multiplication `L_c : x ↦ c ∘ x` by an idempotent is diagonalisable with eigenvalues `1`,
+`½` and `0`; that is the Peirce decomposition at a single idempotent.  For a Jordan frame the
+operators `L_{p₁}, …, L_{pₙ}` are simultaneously diagonalisable, and the surviving joint
+eigenspaces — the **blocks** — are indexed by *unordered pairs* of indices:
+
+* `V_{ii} := {x | pᵢ ∘ x = x}`, the `1`-eigenspace of `L_{pᵢ}`;
+* `V_{ij} := {x | pᵢ ∘ x = ½ • x ∧ pⱼ ∘ x = ½ • x}` for `i ≠ j`, the joint `½`-eigenspace of
+  `L_{pᵢ}` and `L_{pⱼ}`.
+
+This file states the two theorems that turn that list of subspaces into a decomposition of `J`:
+
+1. **`frameBlock_isInternal`** — the blocks are an internal direct sum, `J = ⨁_{i ≤ j} V_{ij}`.
+   Equivalently: they are independent and they span.
+2. **`finrank_frameBlock_diag`** — each diagonal block is a line, `dim_ℝ V_{ii} = 1`.  (It is in
+   fact `ℝ ∙ pᵢ`, but the dimension is the form the coordinatization consumes.)
+
+Together these are Faraut–Korányi Theorem IV.2.1.  They are the starting point of the
+Jordan–von Neumann–Wigner classification: once `J = ⨁_{i ≤ j} V_{ij}` with one-dimensional
+diagonal, the off-diagonal blocks `V_{ij}` all carry a common composition algebra structure and
+`J` is recognised as a matrix algebra `H_n(K)`.  The multiplication table of the blocks
+(`V_{ij} ∘ V_{jk} ⊆ V_{ik}`, `V_{ij} ∘ V_{kl} = 0` for disjoint index pairs, and so on) is the
+next step and is *not* stated here.
+
+## Why the blocks are indexed by `Sym2 (Fin n)`
+
+`V_{ij}` and `V_{ji}` are literally the same subspace — the defining conditions are a conjunction
+that is symmetric in `i` and `j`, and the eigenvalue `blockCoef i j` is symmetric too.  So the
+honest index set for the family is the type of *unordered* pairs `Sym2 (Fin n)`, and the direct
+sum runs over it with no double counting.  That is what "`⨁_{i ≤ j}`" means in the informal
+statement, and using `Sym2` rather than `{q : Fin n × Fin n // q.1 ≤ q.2}` avoids having to
+choose a representative.  `frameBlockRaw` is the ordered-pair family, `frameBlockRaw_comm` is its
+symmetry, and `frameBlock` is the descent of the former along the latter; `frameBlock_mk`
+(`frameBlock F s(i, j) = frameBlockRaw F i j`, by `rfl`) is the bridge a reader should use to see
+what the statement says at a concrete pair of indices.
+
+`DirectSum.IsInternal (frameBlock F)` is Mathlib's predicate saying that the canonical map
+`⨁_{s : Sym2 (Fin n)} V_s → J` is bijective — that is, independence *and* spanning, which is the
+full strength of the decomposition and not merely the spanning half.
+
+## What is and is not assumed
+
+Assumed for both theorems: `J` is a real inner-product space (`NormedAddCommGroup` plus
+`InnerProductSpace ℝ`) carrying `EuclideanJordanAlgebra`, and `F : JordanFrame J n` is a Jordan
+frame of some cardinality `n`, carried as **data**.
+
+★ **Finite-dimensionality is assumed only for the second theorem.**  `frameBlock_isInternal`
+holds with no dimension hypothesis at all; `finrank_frameBlock_diag` takes
+`[FiniteDimensional ℝ J]`, because the proof that a primitive idempotent's Peirce subalgebra is a
+line runs the spectral theorem inside that subalgebra, and the spectral theorem is false without
+the dimension hypothesis (`ℝ[X]` satisfies every other hypothesis with no nonconstant
+resolution).
+
+★ **The inner product is an arbitrary associative one, not the trace form.**  Faraut–Korányi fix
+`⟪x, y⟫ = tr(x ∘ y)`; the class below asks only that *some* positive-definite associative inner
+product exist.  That is the weaker hypothesis, so the theorems below are the stronger statements.
+Positive-definiteness is not stated as a field: it is already part of `InnerProductSpace ℝ J`.
+Formal reality is not a hypothesis either — it follows from the associativity of the inner
+product, by pairing a vanishing sum of squares against `1`.
+
+★ **Primitivity is a formal hypothesis of both theorems; only the second one spends it.**
+`JordanFrame` carries primitivity, so `frameBlock_isInternal` assumes it formally even though its
+proof never uses it.  The stronger statement — that the blocks of a merely orthogonal complete
+idempotent family already decompose `J` — is **not formalized here**.  It is
+`dim V_{ii} = 1` that cashes primitivity out, and that is why the two theorems are stated
+together: the decomposition is useless for classification without the one-dimensionality.
+
+★ **No claim is made about the rank of `J`.**  A frame is carried as data of a given cardinality
+`n`; that `n` equals the rank of `J`, or that all frames have the same cardinality
+(Faraut–Korányi IV.2.5, conjugacy of frames), is neither assumed nor concluded here.  Do not read
+`frameBlock_isInternal` as a statement about `rank J`.
+
+Not assumed: no associativity or power-associativity as a hypothesis, no simplicity, no
+classification, no identification of `J` with a matrix algebra, no ordered-space structure, no
+continuity beyond what the norm gives for free, and no `n ≥ 3`.
+
+## The vocabulary used here
+
+Everything the two statements mention is defined below from Mathlib alone: the class
+`EuclideanJordanAlgebra`, the predicates `IsOrthIdemFamily` and `IsPrimitive`, the structure
+`JordanFrame`, the eigenspace `eigSub`, the eigenvalue `blockCoef`, and the block families
+`frameBlockRaw` and `frameBlock`.  Nothing else is imported beyond core Mathlib.
+
+### Frame Peirce entry — the per-theorem notes, in full
+
+Moved from the Challenge module's docstrings; nothing omitted.
+
+> A **Euclidean Jordan algebra**: a real inner-product space carrying a commutative bilinear
+> product with unit, satisfying the Jordan identity and the associativity of the inner product.
+> 
+> This is Faraut–Korányi's definition (FK III.1.1) with two deliberate weakenings, both of which
+> make the theorems below *stronger*: finite-dimensionality is not a field (it is carried as a
+> separate `[FiniteDimensional ℝ J]` argument exactly where it is needed), and the inner product is
+> an arbitrary associative one rather than the Jordan trace form.
+> 
+> Distributivity and homogeneity are stated on the left only; commutativity supplies the right-hand
+> versions.
+
+> **The frame Peirce decomposition: `J = ⨁_{i ≤ j} V_{ij}`.**
+> 
+> For a Jordan frame `p₁, …, pₙ` of a Euclidean Jordan algebra `J`, the blocks `V_{ij}` — indexed
+> by unordered pairs, so that `V_{ij}` and `V_{ji}` are counted once — form an internal direct sum
+> decomposition of `J`: the canonical map `⨁_{s : Sym2 (Fin n)} V_s → J` is bijective.  That is
+> independence *and* spanning.
+> 
+> Reference: J. Faraut and A. Korányi, *Analysis on Symmetric Cones*, Oxford 1994, Theorem IV.2.1.
+> 
+> No dimension hypothesis is needed.  Primitivity remains a *formal hypothesis* of this statement —
+> it is carried by `JordanFrame` — but the proof does not spend it: see the module docstring.
+
+> **The diagonal blocks are lines: `dim V_{ii} = 1`.**
+> 
+> This is where primitivity of the frame's members is spent, and where finite-dimensionality is
+> needed.  `V_{ii}` is the Peirce subalgebra `J₂(pᵢ)`, which is itself a Euclidean Jordan algebra
+> with unit `pᵢ`; the spectral theorem inside it writes every element as a real combination of
+> idempotents of `J₂(pᵢ)`, and primitivity says each of those is `0` or `pᵢ`.  So
+> `V_{ii} = ℝ ∙ pᵢ`, and `pᵢ ≠ 0`.
+> 
+> Reference: J. Faraut and A. Korányi, *Analysis on Symmetric Cones*, Oxford 1994, Theorem IV.2.1.
+> 
+> ★ This is a statement about one block of a frame carried as data.  It is *not* a statement about
+> `rank J`, and nothing here converts it into one.
+
