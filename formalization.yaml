@@ -8,11 +8,13 @@ project:
     - "Bryan Ehrlich"
   license: "Apache-2.0"
   description: >-
-    The Jordan trace form tau(x,y) = tr(L_{x*y}) on a Euclidean Jordan algebra, constructed from
-    the multiplication rather than assumed. Symmetry and associativity need neither finite
-    dimensionality nor formal reality; positive definiteness needs both, and runs through the
-    spectral theorem. Sits directly on Mathlib's IsCommJordan. Coordinatization is absent.
-    Machine checked, not peer reviewed, no priority claim.
+    The Jordan trace form tau(x,y) = tr(L_{x*y}), constructed from the multiplication rather
+    than assumed: symmetric, associative, and positive definite. Symmetry and associativity need
+    neither finite dimensionality nor formal reality; positive definiteness needs both, and runs
+    through the spectral theorem. The carrier is not assumed unital, so this supplies the
+    Euclidean form itself and does not by itself establish a unital Euclidean Jordan algebra.
+    Sits directly on Mathlib's IsCommJordan. Coordinatization is absent. Machine checked, not
+    peer reviewed, no priority claim.
 
 classification:
   arxiv: [math.RA, math.OA, math.FA]

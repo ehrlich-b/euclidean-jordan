@@ -60,7 +60,7 @@ countermodels, and non-claims.
 /-! # Part I: the Jordan trace form -/
 
 /-!
-# The Jordan trace form: a Euclidean structure produced, not postulated
+# The Jordan trace form: a Euclidean inner product produced, not postulated
 
 A **Euclidean Jordan algebra** is normally *presented* as a finite-dimensional real inner
 product space whose commutative product satisfies the Jordan identity
@@ -76,10 +76,12 @@ and set
 
 The four theorems registered here say that `τ` is a bilinear form (that is its *type*), that it
 is symmetric, that it is **associative** — `τ(x * y, z) = τ(y, x * z)` — and that it is
-**positive definite**: `τ(x, x) ≥ 0` always, with equality only at `x = 0`. Substituting `τ` for
-`⟪·, ·⟫` therefore turns any finite-dimensional formally real commutative Jordan algebra into a
-Euclidean Jordan algebra in the presented sense, with no inner product having been assumed
-anywhere. The classical treatments are J. Faraut and A. Koranyi, *Analysis on Symmetric Cones*
+**positive definite**: `τ(x, x) ≥ 0` always, with equality only at `x = 0` — with no inner
+product having been assumed anywhere. The statements neither assume a unit nor conclude one, so
+they supply the Euclidean form and nothing beyond it; on a *unital* such algebra, substituting
+`τ` for `⟪·, ·⟫` then yields a Euclidean Jordan algebra in the presented sense, but the unit must
+come from elsewhere. The classical treatments are J. Faraut and A. Koranyi, *Analysis on
+Symmetric Cones*
 (Oxford, 1994), Chapters II-III, and K. McCrimmon, *A Taste of Jordan Algebras* (Springer, 2004),
 Chapter II.
 
@@ -233,9 +235,9 @@ theorem traceForm_self_nonneg [IsCommJordan J] [Module.Finite ℝ J]
 /-- **The trace form is definite**: `τ(x, x) = 0 ↔ x = 0`.
 
 Together with `traceForm_comm`, `traceForm_assoc` and `traceForm_self_nonneg` this is the whole
-of the assertion that `τ` is a symmetric associative positive definite bilinear form, that is,
-that a finite-dimensional formally real commutative Jordan algebra *is* Euclidean without an
-inner product having been supplied.
+of the assertion that `τ` is a symmetric associative positive definite bilinear form — the
+Euclidean form supplied by the multiplication itself. It is only the form: unitality, which a
+Euclidean Jordan algebra also requires, is neither assumed nor concluded here.
 
 The nontrivial direction is `→`. It rests on a sharpening of the estimate behind
 `traceForm_self_nonneg`: for a **nonzero** idempotent `c` one has `tr(L_c) ≥ 1`, because

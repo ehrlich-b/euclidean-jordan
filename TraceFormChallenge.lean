@@ -11,14 +11,16 @@ import Mathlib.LinearAlgebra.FiniteDimensional.Defs
 import Mathlib.Data.Real.Basic
 
 /-!
-# The Jordan trace form: a Euclidean structure produced, not postulated
+# The Jordan trace form: a Euclidean inner product produced, not postulated
 
 For `x : J` write `L_x : J →ₗ[ℝ] J` for `y ↦ x * y`, and set `jtr x := tr(L_x)` and
 `τ(x, y) := jtr (x * y)`. The four theorems here say `τ` is symmetric, **associative**
-(`τ(x * y, z) = τ(y, x * z)`) and **positive definite**. Substituting `τ` for `⟪·,·⟫` turns any
-finite-dimensional formally real commutative Jordan algebra into a Euclidean Jordan algebra in
-the usual presented sense, **with no inner product assumed anywhere** — the multiplication alone
-produces the form. Classical references: Faraut–Korányi, *Analysis on Symmetric Cones*, Ch. II–III;
+(`τ(x * y, z) = τ(y, x * z)`) and **positive definite** — the inner product a Euclidean Jordan
+algebra is presented with, **with no inner product assumed anywhere**: the multiplication alone
+produces the form. The carrier is not assumed unital and no unit is concluded, so these theorems
+supply the Euclidean form only; on an algebra that also carries a unit, substituting `τ` for
+`⟪·,·⟫` yields the full presented structure, but that step is outside what is registered here.
+Classical references: Faraut–Korányi, *Analysis on Symmetric Cones*, Ch. II–III;
 McCrimmon, *A Taste of Jordan Algebras*, Ch. II.
 
 ★ **The hypotheses are deliberately not uniform**: `traceForm_comm` needs neither the Jordan
@@ -116,9 +118,9 @@ theorem traceForm_self_nonneg [IsCommJordan J] [Module.Finite ℝ J]
 /-- **The trace form is definite**: `τ(x, x) = 0 ↔ x = 0`.
 
 Together with `traceForm_comm`, `traceForm_assoc` and `traceForm_self_nonneg` this is the whole
-of the assertion that `τ` is a symmetric associative positive definite bilinear form, that is,
-that a finite-dimensional formally real commutative Jordan algebra *is* Euclidean without an
-inner product having been supplied.
+of the assertion that `τ` is a symmetric associative positive definite bilinear form — the
+Euclidean form supplied by the multiplication itself. It is only the form: unitality, which a
+Euclidean Jordan algebra also requires, is neither assumed nor concluded here.
 
 The nontrivial direction is `→`. It rests on a sharpening of the estimate behind
 `traceForm_self_nonneg`: for a **nonzero** idempotent `c` one has `tr(L_c) ≥ 1`, because

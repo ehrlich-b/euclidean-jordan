@@ -152,9 +152,9 @@ theorem traceForm_self_nonneg [IsCommJordan J] [Module.Finite ℝ J]
 /-- **The trace form is definite**: `τ(x, x) = 0 ↔ x = 0`.
 
 Together with `traceForm_comm`, `traceForm_assoc` and `traceForm_self_nonneg` this is the whole
-of the assertion that `τ` is a symmetric associative positive definite bilinear form, that is,
-that a finite-dimensional formally real commutative Jordan algebra *is* Euclidean without an
-inner product having been supplied.
+of the assertion that `τ` is a symmetric associative positive definite bilinear form — the
+Euclidean form supplied by the multiplication itself. It is only the form: unitality, which a
+Euclidean Jordan algebra also requires, is neither assumed nor concluded here.
 
 The nontrivial direction is `→`. It rests on a sharpening of the estimate behind
 `traceForm_self_nonneg`: for a **nonzero** idempotent `c` one has `tr(L_c) ≥ 1`, because

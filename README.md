@@ -176,7 +176,7 @@ attribution; see [`EuclideanJordan/Vendor/VENDOR.md`](EuclideanJordan/Vendor/VEN
 Moved here from `TraceFormChallenge.lean` so the Challenge module stays small; nothing is
 omitted.
 
-# The Jordan trace form: a Euclidean structure produced, not postulated
+# The Jordan trace form: a Euclidean inner product produced, not postulated
 
 A **Euclidean Jordan algebra** is normally *presented* as a finite-dimensional real inner
 product space whose commutative product satisfies the Jordan identity
@@ -192,10 +192,12 @@ and set
 
 The four theorems registered here say that `τ` is a bilinear form (that is its *type*), that it
 is symmetric, that it is **associative** — `τ(x * y, z) = τ(y, x * z)` — and that it is
-**positive definite**: `τ(x, x) ≥ 0` always, with equality only at `x = 0`. Substituting `τ` for
-`⟪·, ·⟫` therefore turns any finite-dimensional formally real commutative Jordan algebra into a
-Euclidean Jordan algebra in the presented sense, with no inner product having been assumed
-anywhere. The classical treatments are J. Faraut and A. Koranyi, *Analysis on Symmetric Cones*
+**positive definite**: `τ(x, x) ≥ 0` always, with equality only at `x = 0` — with no inner
+product having been assumed anywhere. The statements neither assume a unit nor conclude one, so
+they supply the Euclidean form and nothing beyond it; on a *unital* such algebra, substituting
+`τ` for `⟪·, ·⟫` then yields a Euclidean Jordan algebra in the presented sense, but the unit must
+come from elsewhere. The classical treatments are J. Faraut and A. Koranyi, *Analysis on
+Symmetric Cones*
 (Oxford, 1994), Chapters II-III, and K. McCrimmon, *A Taste of Jordan Algebras* (Springer, 2004),
 Chapter II.
 
