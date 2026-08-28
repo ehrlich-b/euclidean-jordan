@@ -8,13 +8,11 @@ project:
     - "Bryan Ehrlich"
   license: "Apache-2.0"
   description: >-
-    The Jordan trace form tau(x,y) = tr(L_{x*y}), constructed from the multiplication rather
-    than assumed: symmetric, associative, and positive definite. Symmetry and associativity need
-    neither finite dimensionality nor formal reality; positive definiteness needs both, and runs
-    through the spectral theorem. The carrier is not assumed unital, so this supplies the
-    Euclidean form itself and does not by itself establish a unital Euclidean Jordan algebra.
-    Sits directly on Mathlib's IsCommJordan. Coordinatization is absent. Machine checked, not
-    peer reviewed, no priority claim.
+    The frame Peirce decomposition: relative to a Jordan frame, a Euclidean Jordan algebra is
+    the internal direct sum of the blocks V_ij over unordered pairs of frame indices, and in
+    finite dimension the diagonal blocks are lines, dim V_ii = 1 - the Faraut-Koranyi table
+    entry. The frame is carried as data, so frame conjugacy is sidestepped and nothing here
+    claims anything about the rank of J. Machine checked, not peer reviewed, no priority claim.
 
 classification:
   arxiv: [math.RA, math.OA, math.FA]
